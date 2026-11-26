@@ -1,0 +1,1208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard - BloodLink</title>
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600&display=swap"
+        rel="stylesheet"
+    >
+
+    
+    <style>
+        :root {
+            --brand: #b42332;
+            --brand-dark: #8f1725;
+            --brand-soft: #fff1f2;
+            --ink: #182230;
+            --muted: #667085;
+            --line: #e7eaf0;
+            --surface: #ffffff;
+            --canvas: #f4f6fa;
+            --shadow: 0 8px 24px rgba(16, 24, 40, .05);
+        }
+
+        * { box-sizing: border-box; }
+        body {
+            font-family: "Inter", sans-serif;
+            background: var(--canvas);
+            color: var(--ink);
+            line-height: 1.55;
+        }
+        .navbar {
+            background: rgba(255,255,255,.96);
+            border-bottom: 1px solid var(--line);
+            padding: 15px 0;
+            box-shadow: 0 2px 12px rgba(16,24,40,.025);
+        }
+        .navbar-brand {
+            font-family: "Poppins", sans-serif;
+            font-size: 25px;
+            font-weight: 700;
+            letter-spacing: -.8px;
+            color: var(--brand);
+        }
+        .brand-dot { color: var(--ink); }
+        .admin-badge {
+            background: var(--brand-soft);
+            color: var(--brand-dark);
+            border: 1px solid #fecdd3;
+            padding: 6px 12px;
+            border-radius: 999px;
+            font-size: 11px;
+            letter-spacing: .08em;
+            font-weight: 700;
+        }
+        main.container { max-width: 1180px; }
+        .admin-title {
+            font-family: "Poppins", sans-serif;
+            font-size: clamp(1.65rem, 3vw, 2.1rem);
+            font-weight: 700;
+            letter-spacing: -.7px;
+            margin-bottom: 8px;
+        }
+        .stat-card, .dashboard-card {
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+        }
+        .stat-card {
+            position: relative;
+            padding: 23px;
+            height: 100%;
+            overflow: hidden;
+            transition: transform .18s ease, box-shadow .18s ease;
+        }
+        .stat-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 28px rgba(16,24,40,.08);
+        }
+        .stat-card::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 4px;
+            background: var(--brand);
+        }
+        .stat-number {
+            font-size: clamp(1.8rem, 3vw, 2.25rem);
+            font-weight: 750;
+            letter-spacing: -1px;
+            color: var(--ink);
+            line-height: 1.2;
+        }
+        .stat-label {
+            color: var(--muted);
+            margin-top: 8px;
+            font-size: .9rem;
+            font-weight: 500;
+        }
+        .dashboard-card { padding: 24px; }
+        .section-title {
+            font-family: "Poppins", sans-serif;
+            font-size: 1.05rem;
+            font-weight: 600;
+            letter-spacing: -.2px;
+            color: var(--ink);
+        }
+        .dashboard-card h2 { font-weight: 750; color: var(--brand); }
+        .text-muted { color: var(--muted) !important; }
+        .dashboard-card strong {
+            font-size: .85rem;
+            color: #475467;
+            text-transform: uppercase;
+            letter-spacing: .045em;
+        }
+        #profile-name, #profile-email, #profile-role, #profile-uid {
+            font-size: .95rem;
+            color: #344054 !important;
+        }
+        .badge.text-bg-light {
+            background: #f8fafc !important;
+            color: #475467 !important;
+            border-color: var(--line) !important;
+            border-radius: 8px;
+            font-weight: 600;
+            padding: 8px 11px;
+        }
+        .btn-outline-danger {
+            border-color: #e4a0a7;
+            color: var(--brand);
+            font-weight: 600;
+            border-radius: 9px;
+            padding: 8px 15px;
+        }
+        .btn-outline-danger:hover {
+            background: var(--brand);
+            border-color: var(--brand);
+        }
+        .alert { border-radius: 12px; }
+        footer {
+            margin-top: 44px;
+            padding: 24px 0;
+            color: var(--muted);
+            border-top: 1px solid var(--line);
+            background: rgba(255,255,255,.55);
+        }
+        @media (max-width: 575px) {
+            main.container { padding-top: 28px !important; }
+            .dashboard-card, .stat-card { padding: 18px; }
+            .navbar-brand { font-size: 22px; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { transition: none !important; }
+        }
+
+        .verification-request {
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            padding: 18px;
+            background: #fff;
+            margin-bottom: 14px;
+        }
+        .verification-request:last-child { margin-bottom: 0; }
+        .verification-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 12px;
+            margin: 14px 0;
+        }
+        .verification-field {
+            background: #f8fafc;
+            border-radius: 9px;
+            padding: 10px 12px;
+            min-width: 0;
+        }
+        .verification-field small {
+            display: block;
+            color: var(--muted);
+            font-size: .75rem;
+            margin-bottom: 3px;
+        }
+        .verification-field strong {
+            display: block;
+            color: var(--ink);
+            font-size: .88rem;
+            text-transform: none;
+            letter-spacing: 0;
+            overflow-wrap: anywhere;
+        }
+        .verification-actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 10px;
+            margin-top: 14px;
+        }
+        .verification-actions button:disabled {
+            opacity: .48;
+            cursor: not-allowed;
+        }
+        .verification-status {
+            display: inline-block;
+            border-radius: 999px;
+            padding: 5px 10px;
+            font-size: .76rem;
+            font-weight: 700;
+            background: #fff7e6;
+            color: #9a6700;
+        }
+        .verification-status.approved {
+            background: #ecfdf3;
+            color: #067647;
+        }
+        .verification-status.rejected {
+            background: #fff1f2;
+            color: #b42332;
+        }
+        .verification-note {
+            color: var(--muted);
+            font-size: .84rem;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav class="navbar">
+    <div class="container">
+
+        <div class="d-flex align-items-center">
+            <a href="index.html" class="navbar-brand">
+                Blood<span class="brand-dot">Link</span>
+            </a>
+
+            <span class="admin-badge ms-3">
+                ADMIN
+            </span>
+        </div>
+
+        <button
+            id="logout-btn"
+            class="btn btn-outline-danger btn-sm"
+        >
+            Log Out
+        </button>
+
+    </div>
+</nav>
+
+
+<!-- MAIN -->
+
+<main class="container py-5">
+
+    <div class="mb-4 pb-2">
+
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
+          <div>
+        <h2 class="admin-title">
+            Admin Dashboard
+        </h2>
+
+        <p class="text-muted mb-1">
+            Welcome, <strong id="admin-name">BloodLink Admin</strong>
+        </p>
+
+        <p class="small text-muted mb-0">
+            <span id="admin-email">Loading...</span>
+        </p>
+          </div>
+          <span class="badge text-bg-light border px-3 py-2">System overview</span>
+        </div>
+
+    </div>
+
+
+    <!-- STATISTICS -->
+
+    <div class="row g-4 mb-4">
+
+        <div class="col-6 col-lg-3">
+            <div class="stat-card">
+                <div
+                    class="stat-number"
+                    id="total-users"
+                >
+                    -
+                </div>
+
+                <div class="stat-label">
+                    Total Users
+                </div>
+            </div>
+        </div>
+
+
+        <div class="col-6 col-lg-3">
+            <div class="stat-card">
+                <div
+                    class="stat-number"
+                    id="total-donors"
+                >
+                    -
+                </div>
+
+                <div class="stat-label">
+                    Donor Registrations
+                </div>
+            </div>
+        </div>
+
+
+        <div class="col-6 col-lg-3">
+            <div class="stat-card">
+                <div
+                    class="stat-number"
+                    id="total-seekers"
+                >
+                    -
+                </div>
+
+                <div class="stat-label">
+                    Seeker Registrations
+                </div>
+            </div>
+        </div>
+
+
+        <div class="col-6 col-lg-3">
+            <div class="stat-card">
+                <div
+                    class="stat-number"
+                    id="total-donations"
+                >
+                    -
+                </div>
+
+                <div class="stat-label">
+                    Donations
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+
+    <!-- REQUEST STATISTICS -->
+
+    <div class="row g-4 mb-4">
+
+        <div class="col-md-6">
+
+            <div class="dashboard-card">
+
+                <h5 class="section-title">
+                    Blood Requests
+                </h5>
+
+                <h2
+                    class="mt-3"
+                    id="total-blood-requests"
+                >
+                    -
+                </h2>
+
+                <p class="text-muted mb-0">
+                    Total blood requests submitted
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="col-md-6">
+
+            <div class="dashboard-card">
+
+                <h5 class="section-title">
+                    Emergency Requests
+                </h5>
+
+                <h2
+                    class="mt-3"
+                    id="total-emergency-requests"
+                >
+                    -
+                </h2>
+
+                <p class="text-muted mb-0">
+                    Total emergency requests submitted
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- DONOR VERIFICATION REQUESTS -->
+    <section class="dashboard-card mb-4" id="donor-verification-section">
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+            <div>
+                <h5 class="section-title mb-1">Donor Verification Requests</h5>
+                <p class="text-muted small mb-0">Review submitted donation details and verify the donor before approval.</p>
+            </div>
+            <button type="button" class="btn btn-outline-danger btn-sm" id="refresh-donation-requests">
+                Refresh Requests
+            </button>
+        </div>
+        <div id="donation-requests-message" class="alert alert-info mb-3">
+            Loading donor verification requests...
+        </div>
+        <div id="donation-requests-list"></div>
+    </section>
+
+    <!-- ADMIN INFORMATION -->
+
+    <div class="dashboard-card mb-4">
+
+        <h5 class="section-title mb-3">
+            Administrator Information
+        </h5>
+
+        <div class="row">
+
+            <div class="col-md-6 mb-3">
+
+                <strong>Name</strong>
+
+                <div
+                    id="profile-name"
+                    class="text-muted mt-1"
+                >
+                    Loading...
+                </div>
+
+            </div>
+
+
+            <div class="col-md-6 mb-3">
+
+                <strong>Email</strong>
+
+                <div
+                    id="profile-email"
+                    class="text-muted mt-1"
+                >
+                    Loading...
+                </div>
+
+            </div>
+
+
+            <div class="col-md-6">
+
+                <strong>Role</strong>
+
+                <div
+                    id="profile-role"
+                    class="text-muted mt-1"
+                >
+                    Loading...
+                </div>
+
+            </div>
+
+
+            <div class="col-md-6">
+
+                <strong>Authentication UID</strong>
+
+                <div
+                    id="profile-uid"
+                    class="text-muted mt-1 text-break"
+                >
+                    Loading...
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- STATUS -->
+
+    <div
+        id="dashboard-message"
+        class="alert d-none"
+    ></div>
+
+
+    <!-- RECENT INFORMATION -->
+
+    <div class="dashboard-card">
+
+        <h5 class="section-title mb-3">
+            BloodLink System
+        </h5>
+
+        <p class="text-muted mb-2">
+            The admin dashboard is connected to the following
+            BloodLink Firestore collections:
+        </p>
+
+        <div class="d-flex flex-wrap gap-2">
+
+            <span class="badge text-bg-light border">
+                users
+            </span>
+
+            <span class="badge text-bg-light border">
+                bloodRequests
+            </span>
+
+            <span class="badge text-bg-light border">
+                emergencyRequests
+            </span>
+
+            <span class="badge text-bg-light border">
+                donations
+            </span>
+
+            <span class="badge text-bg-light border">
+                admins
+            </span>
+
+            <span class="badge text-bg-light border">
+                notifications
+            </span>
+
+        </div>
+
+    </div>
+
+</main>
+
+
+<footer>
+    <div class="container text-center">
+
+        <p class="mb-0">
+            BloodLink — Emergency Blood Donor Finder
+        </p>
+
+        <small>
+            Admin Dashboard
+        </small>
+
+    </div>
+</footer>
+
+
+<!-- FIREBASE -->
+
+<script type="module">
+
+    import {
+        auth,
+        db
+    } from "./js/firebase-config.js";
+
+
+    import {
+        onAuthStateChanged,
+        signOut
+    } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-auth.js";
+
+
+    import {
+        doc,
+        getDoc,
+        collection,
+        getDocs,
+        runTransaction,
+        serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-firestore.js";
+
+
+    const adminName = document.getElementById("admin-name");
+    const adminEmail = document.getElementById("admin-email");
+
+    const profileName = document.getElementById("profile-name");
+    const profileEmail = document.getElementById("profile-email");
+    const profileRole = document.getElementById("profile-role");
+    const profileUid = document.getElementById("profile-uid");
+
+    const message = document.getElementById("dashboard-message");
+
+
+    function showMessage(text, type = "danger") {
+
+        message.className = `alert alert-${type}`;
+        message.textContent = text;
+
+    }
+
+
+    async function loadAdminDashboard(user) {
+
+        try {
+
+            console.log("Admin authenticated:", user.email);
+            console.log("Admin UID:", user.uid);
+
+
+            /*
+             * Check admin document.
+             *
+             * The document ID must be the Firebase Auth UID.
+             */
+
+            const adminRef = doc(
+                db,
+                "admins",
+                user.uid
+            );
+
+            const adminSnapshot = await getDoc(adminRef);
+
+
+            if (!adminSnapshot.exists()) {
+
+                await signOut(auth);
+
+                showMessage(
+                    "Access denied. Administrator profile was not found."
+                );
+
+                setTimeout(() => {
+                    window.location.href = "admin-login.html";
+                }, 1500);
+
+                return;
+            }
+
+
+            const adminData = adminSnapshot.data();
+
+
+            if (adminData.role !== "admin") {
+
+                await signOut(auth);
+
+                showMessage(
+                    "Access denied. This account is not an administrator."
+                );
+
+                setTimeout(() => {
+                    window.location.href = "admin-login.html";
+                }, 1500);
+
+                return;
+            }
+
+
+            /*
+             * Display administrator information
+             */
+
+            const name =
+                adminData.name ||
+                "BloodLink Admin";
+
+            const email =
+                adminData.email ||
+                user.email ||
+                "-";
+
+
+            adminName.textContent = name;
+            adminEmail.textContent = email;
+
+            profileName.textContent = name;
+            profileEmail.textContent = email;
+            profileRole.textContent = adminData.role;
+            profileUid.textContent = user.uid;
+
+
+            /*
+             * Load collection counts
+             */
+
+            await loadStatistics();
+            await loadDonationVerificationRequests();
+
+
+        } catch (error) {
+
+            console.error(
+                "Admin dashboard error:",
+                error
+            );
+
+            showMessage(
+                "Unable to load the admin dashboard: " +
+                error.message
+            );
+
+        }
+
+    }
+
+
+    async function getCollectionCount(collectionName) {
+
+        const snapshot = await getDocs(
+            collection(db, collectionName)
+        );
+
+        return snapshot.size;
+
+    }
+
+
+    async function loadStatistics() {
+
+        try {
+
+            const usersCount =
+                await getCollectionCount("users");
+
+            // Count only donations that the admin has approved.
+            const donationsSnapshot = await getDocs(
+                collection(db, "donations")
+            );
+
+            const donationsCount = donationsSnapshot.docs.filter((donationDoc) => {
+                const donation = donationDoc.data();
+                return String(donation.status || "").toLowerCase() === "approved";
+            }).length;
+
+            const bloodRequestsCount =
+                await getCollectionCount("bloodRequests");
+
+            const emergencyRequestsCount =
+                await getCollectionCount("emergencyRequests");
+
+
+            /*
+             * Count donors and seekers from users collection.
+             */
+
+            let donorCount = 0;
+            let seekerCount = 0;
+
+
+            const usersSnapshot =
+                await getDocs(
+                    collection(db, "users")
+                );
+
+
+            usersSnapshot.forEach((userDoc) => {
+
+                const data = userDoc.data();
+
+                const role =
+                    String(data.role || "")
+                    .toLowerCase();
+
+
+                if (role === "donor") {
+                    donorCount++;
+                }
+
+                if (role === "seeker") {
+                    seekerCount++;
+                }
+
+            });
+
+
+            document.getElementById(
+                "total-users"
+            ).textContent = usersCount;
+
+
+            document.getElementById(
+                "total-donors"
+            ).textContent = donorCount;
+
+
+            document.getElementById(
+                "total-seekers"
+            ).textContent = seekerCount;
+
+
+            document.getElementById(
+                "total-donations"
+            ).textContent = donationsCount;
+
+
+            document.getElementById(
+                "total-blood-requests"
+            ).textContent = bloodRequestsCount;
+
+
+            document.getElementById(
+                "total-emergency-requests"
+            ).textContent =
+                emergencyRequestsCount;
+
+
+        } catch (error) {
+
+            console.error(
+                "Statistics error:",
+                error
+            );
+
+            showMessage(
+                "Admin profile loaded, but some statistics could not be loaded.",
+                "warning"
+            );
+
+        }
+
+    }
+
+
+
+    /*
+     * DONOR VERIFICATION REQUESTS
+     * Requests are stored by the donor dashboard in donationRequests.
+     */
+    const requestsList = document.getElementById("donation-requests-list");
+    const requestsMessage = document.getElementById("donation-requests-message");
+    const refreshRequestsButton = document.getElementById("refresh-donation-requests");
+    let requestCountdownTimer = null;
+
+    function setRequestsMessage(text, type = "info") {
+        requestsMessage.className = "alert alert-" + type + " mb-3";
+        requestsMessage.textContent = text;
+        requestsMessage.classList.remove("d-none");
+    }
+
+    function safeText(value) {
+        return value === undefined || value === null || String(value).trim() === ""
+            ? "Not provided"
+            : String(value);
+    }
+
+    function getRequestDate(data) {
+        if (data.createdAt && typeof data.createdAt.toDate === "function") {
+            return data.createdAt.toDate();
+        }
+        if (data.createdAt instanceof Date) return data.createdAt;
+        if (typeof data.createdAt === "string" || typeof data.createdAt === "number") {
+            const parsed = new Date(data.createdAt);
+            if (!Number.isNaN(parsed.getTime())) return parsed;
+        }
+        return null;
+    }
+
+    function formatDate(date) {
+        return date ? date.toLocaleString() : "Submission time unavailable";
+    }
+
+    function makeField(label, value) {
+        const wrapper = document.createElement("div");
+        wrapper.className = "verification-field";
+        const small = document.createElement("small");
+        small.textContent = label;
+        const strong = document.createElement("strong");
+        strong.textContent = safeText(value);
+        wrapper.append(small, strong);
+        return wrapper;
+    }
+
+    function updateVerificationControls(card, submittedAt, status) {
+        const statusText = String(status || "Pending Verification").toLowerCase();
+        const isPending = statusText === "pending verification" || statusText === "pending";
+        const elapsed = submittedAt ? Date.now() - submittedAt.getTime() : 0;
+        const remaining = Math.max(0, (24 * 60 * 60 * 1000) - elapsed);
+        const waitLabel = card.querySelector(".verification-wait");
+        const verifyCheckbox = card.querySelector(".verification-contacted");
+        const approveButton = card.querySelector(".approve-donation");
+        const rejectButton = card.querySelector(".reject-donation");
+
+        if (!isPending) {
+            if (waitLabel) waitLabel.textContent = "This request has already been " + statusText + ".";
+            return;
+        }
+
+        if (!submittedAt) {
+            waitLabel.textContent = "Cannot enable actions: submission timestamp is missing.";
+        } else if (remaining > 0) {
+            const hours = Math.floor(remaining / 3600000);
+            const minutes = Math.floor((remaining % 3600000) / 60000);
+            const seconds = Math.floor((remaining % 60000) / 1000);
+            waitLabel.textContent = `Approve/Reject available in ${hours}h ${minutes}m ${seconds}s.`;
+        } else {
+            waitLabel.textContent = "24-hour waiting period completed. Contact and verify the donor before taking action.";
+        }
+
+        const canAct = Boolean(submittedAt && remaining <= 0 && verifyCheckbox && verifyCheckbox.checked);
+        approveButton.disabled = !canAct;
+        rejectButton.disabled = !canAct;
+    }
+
+    async function loadDonationVerificationRequests() {
+        requestsList.replaceChildren();
+        setRequestsMessage("Loading donor verification requests...", "info");
+
+        try {
+            const snapshot = await getDocs(collection(db, "donationRequests"));
+            if (snapshot.empty) {
+                setRequestsMessage("No donor verification requests found.", "secondary");
+                return;
+            }
+
+            const records = snapshot.docs.map(requestDoc => ({
+                id: requestDoc.id,
+                data: requestDoc.data()
+            }));
+
+            records.sort((a, b) => {
+                const aDate = getRequestDate(a.data)?.getTime() || 0;
+                const bDate = getRequestDate(b.data)?.getTime() || 0;
+                return bDate - aDate;
+            });
+
+            let pendingCount = 0;
+
+            records.forEach(({ id, data }) => {
+                const status = data.status || "Pending Verification";
+                const isPending = ["pending verification", "pending"].includes(String(status).toLowerCase());
+                if (isPending) pendingCount++;
+
+                const submittedAt = getRequestDate(data);
+                const card = document.createElement("article");
+                card.className = "verification-request";
+                card.dataset.requestId = id;
+
+                const top = document.createElement("div");
+                top.className = "d-flex flex-wrap align-items-center justify-content-between gap-2";
+
+                const donorTitle = document.createElement("h6");
+                donorTitle.className = "mb-0 fw-bold";
+                donorTitle.textContent = safeText(data.donorName);
+
+                const statusBadge = document.createElement("span");
+                statusBadge.className = "verification-status";
+                const normalizedStatus = String(status).toLowerCase();
+                if (normalizedStatus === "approved") statusBadge.classList.add("approved");
+                if (normalizedStatus === "rejected") statusBadge.classList.add("rejected");
+                statusBadge.textContent = status;
+
+                top.append(donorTitle, statusBadge);
+                card.append(top);
+
+                const fields = document.createElement("div");
+                fields.className = "verification-grid";
+                fields.append(
+                    makeField("Donor email", data.donorEmail),
+                    makeField("Donor phone", data.donorPhone),
+                    makeField("Blood group", data.donorBloodGroup),
+                    makeField("Donation type", data.donationType),
+                    makeField("Patient name", data.patientName),
+                    makeField("Patient phone", data.patientPhone),
+                    makeField("Hospital", data.hospitalName),
+                    makeField("Hospital contact", data.hospitalContact),
+                    makeField("Location", data.location),
+                    makeField("Submitted on", formatDate(submittedAt))
+                );
+                card.append(fields);
+
+                const wait = document.createElement("p");
+                wait.className = "verification-note verification-wait mb-2";
+                card.append(wait);
+
+                if (isPending) {
+                    const verifyLabel = document.createElement("label");
+                    verifyLabel.className = "form-check d-flex align-items-center gap-2 mt-2";
+                    const checkbox = document.createElement("input");
+                    checkbox.type = "checkbox";
+                    checkbox.className = "form-check-input mt-0 verification-contacted";
+                    const labelText = document.createElement("span");
+                    labelText.className = "small";
+                    labelText.textContent = "I contacted the donor and verified the donation details.";
+                    verifyLabel.append(checkbox, labelText);
+                    card.append(verifyLabel);
+
+                    const actions = document.createElement("div");
+                    actions.className = "verification-actions";
+
+                    const approve = document.createElement("button");
+                    approve.type = "button";
+                    approve.className = "btn btn-success btn-sm approve-donation";
+                    approve.textContent = "Approve";
+                    approve.disabled = true;
+
+                    const reject = document.createElement("button");
+                    reject.type = "button";
+                    reject.className = "btn btn-outline-danger btn-sm reject-donation";
+                    reject.textContent = "Reject";
+                    reject.disabled = true;
+
+                    actions.append(approve, reject);
+                    card.append(actions);
+
+                    checkbox.addEventListener("change", () => updateVerificationControls(card, submittedAt, status));
+                    approve.addEventListener("click", () => processDonationRequest(id, data, "Approved", checkbox, approve, reject));
+                    reject.addEventListener("click", () => processDonationRequest(id, data, "Rejected", checkbox, approve, reject));
+                    updateVerificationControls(card, submittedAt, status);
+                } else {
+                    updateVerificationControls(card, submittedAt, status);
+                }
+
+                requestsList.append(card);
+            });
+
+            setRequestsMessage(
+                `${records.length} request(s) found. ${pendingCount} pending verification.`,
+                "success"
+            );
+
+            if (requestCountdownTimer) clearInterval(requestCountdownTimer);
+            requestCountdownTimer = setInterval(() => {
+                requestsList.querySelectorAll(".verification-request").forEach(card => {
+                    const id = card.dataset.requestId;
+                    const record = records.find(item => item.id === id);
+                    if (record) updateVerificationControls(card, getRequestDate(record.data), record.data.status || "Pending Verification");
+                });
+            }, 1000);
+
+        } catch (error) {
+            console.error("Unable to load donation verification requests:", error);
+            setRequestsMessage(
+                "Could not load donor verification requests: " + (error.message || "Check Firestore rules and collection access."),
+                "danger"
+            );
+        }
+    }
+
+    async function processDonationRequest(requestId, requestData, newStatus, checkbox, approveButton, rejectButton) {
+        if (!checkbox.checked) {
+            alert("Please contact and verify the donor before continuing.");
+            return;
+        }
+
+        const submittedAt = getRequestDate(requestData);
+        if (!submittedAt || Date.now() - submittedAt.getTime() < 24 * 60 * 60 * 1000) {
+            alert("Approve and Reject are available only after 24 hours from submission.");
+            return;
+        }
+
+        const confirmation = newStatus === "Approved"
+            ? "Confirm that you contacted and verified this donor. Approving will increase the donor's donation count by 1."
+            : "Confirm that you contacted and verified this donor, and want to reject this request?";
+        if (!window.confirm(confirmation)) return;
+
+        approveButton.disabled = true;
+        rejectButton.disabled = true;
+
+        try {
+            const requestRef = doc(db, "donationRequests", requestId);
+            const donorRef = doc(db, "users", requestData.donorUid);
+
+            await runTransaction(db, async (transaction) => {
+                const requestSnapshot = await transaction.get(requestRef);
+                if (!requestSnapshot.exists()) throw new Error("This request no longer exists.");
+
+                const currentRequest = requestSnapshot.data();
+                const currentStatus = String(currentRequest.status || "Pending Verification").toLowerCase();
+                if (!["pending verification", "pending"].includes(currentStatus)) {
+                    throw new Error("This request has already been processed.");
+                }
+
+                const currentSubmittedAt = getRequestDate(currentRequest);
+                if (!currentSubmittedAt || Date.now() - currentSubmittedAt.getTime() < 24 * 60 * 60 * 1000) {
+                    throw new Error("The 24-hour waiting period has not finished.");
+                }
+
+                if (newStatus === "Approved") {
+                    if (!requestData.donorUid) throw new Error("Donor user ID is missing.");
+
+                    const donorSnapshot = await transaction.get(donorRef);
+                    if (!donorSnapshot.exists()) throw new Error("Donor profile was not found.");
+
+                    // Do not increment again if a history record already exists for this request.
+                    const donationRef = doc(db, "donations", requestId);
+                    const existingDonation = await transaction.get(donationRef);
+                    if (existingDonation.exists()) throw new Error("A donation record already exists for this request.");
+
+                    const donorData = donorSnapshot.data();
+                    const currentCount = Number(donorData.donationCount || 0);
+
+                    transaction.update(donorRef, {
+                        donationCount: currentCount + 1
+                    });
+
+                    // A deterministic donation document ID prevents duplicate history entries.
+                    transaction.set(donationRef, {
+                        donorUid: requestData.donorUid,
+                        donorName: requestData.donorName || "",
+                        donorBloodGroup: requestData.donorBloodGroup || "",
+                        donationType: requestData.donationType || "",
+                        hospitalName: requestData.hospitalName || "",
+                        location: requestData.location || "",
+                        requestId,
+                        status: "approved",
+                        approvedAt: serverTimestamp()
+                    });
+                }
+
+                transaction.update(requestRef, {
+                    status: newStatus,
+                    reviewedAt: serverTimestamp(),
+                    contactedAndVerified: true
+                });
+            });
+
+            alert("Donation request " + newStatus.toLowerCase() + " successfully.");
+            await loadDonationVerificationRequests();
+            await loadStatistics();
+
+        } catch (error) {
+            console.error("Donation request action failed:", error);
+            alert("Could not " + newStatus.toLowerCase() + " request: " + (error.message || "Please check Firestore permissions."));
+            approveButton.disabled = false;
+            rejectButton.disabled = false;
+        }
+    }
+
+    refreshRequestsButton.addEventListener("click", loadDonationVerificationRequests);
+
+
+    /*
+     * Protect the page.
+     *
+     * Only authenticated administrators can remain here.
+     */
+
+    onAuthStateChanged(
+        auth,
+        async (user) => {
+
+            if (!user) {
+
+                window.location.href =
+                    "admin-login.html";
+
+                return;
+            }
+
+
+            await loadAdminDashboard(user);
+
+        }
+    );
+
+
+    /*
+     * Logout
+     */
+
+    document
+        .getElementById("logout-btn")
+        .addEventListener(
+            "click",
+            async () => {
+
+                try {
+
+                    await signOut(auth);
+
+                    window.location.href =
+                        "admin-login.html";
+
+                } catch (error) {
+
+                    console.error(
+                        "Logout error:",
+                        error
+                    );
+
+                    alert(
+                        "Unable to logout. Please try again."
+                    );
+
+                }
+
+            }
+        );
+
+</script>
+
+</body>
+</html>

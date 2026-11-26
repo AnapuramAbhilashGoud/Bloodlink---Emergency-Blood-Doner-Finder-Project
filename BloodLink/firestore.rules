@@ -1,0 +1,112 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // =========================
+    // USER PROFILES
+    // =========================
+    match /users/{userId} {
+
+      // Logged-in users can read user profiles
+      allow read: if request.auth != null;
+
+      // User can create their own profile
+      allow create: if request.auth != null
+                    && request.auth.uid == userId;
+
+      // User can update only their own profile
+      allow update: if request.auth != null
+                    && request.auth.uid == userId;
+
+      // Users cannot delete profiles
+      allow delete: if false;
+    }
+
+
+    // =========================
+    // NORMAL BLOOD REQUESTS
+    // =========================
+    match /bloodRequests/{requestId} {
+
+      // Logged-in users can create requests
+      allow create: if request.auth != null
+                    && request.resource.data.seekerId == request.auth.uid;
+
+      // Users can read requests
+      allow read: if request.auth != null;
+
+      // Only the seeker who created it can update it
+      allow update: if request.auth != null
+                    && resource.data.seekerId == request.auth.uid;
+
+      // Only the seeker who created it can delete it
+      allow delete: if request.auth != null
+                    && resource.data.seekerId == request.auth.uid;
+    }
+
+
+    // =========================
+    // EMERGENCY BLOOD REQUESTS
+    // =========================
+    match /emergencyRequests/{requestId} {
+
+      // Seeker can create an emergency request
+      allow create: if request.auth != null
+                    && request.resource.data.seekerId == request.auth.uid;
+
+      // Logged-in donors/seekers can read emergency requests
+      allow read: if request.auth != null;
+
+      // Only the seeker who created it can update
+      allow update: if request.auth != null
+                    && resource.data.seekerId == request.auth.uid;
+
+      // Only the seeker who created it can delete
+      allow delete: if request.auth != null
+                    && resource.data.seekerId == request.auth.uid;
+    }
+
+
+    // =========================
+    // DONOR NOTIFICATIONS
+    // =========================
+    match /notifications/{notificationId} {
+
+      // Logged-in users can read notifications
+      allow read: if request.auth != null;
+
+      // Logged-in users can create notifications
+      allow create: if request.auth != null;
+
+      // Logged-in users can update notifications
+      allow update: if request.auth != null;
+
+      // Logged-in users cannot delete notifications
+      allow delete: if false;
+    }
+
+
+    // =========================
+    // DONATION HISTORY
+    // =========================
+    match /donations/{donationId} {
+
+      allow read: if request.auth != null;
+
+      allow create: if request.auth != null;
+
+      allow update: if request.auth != null;
+
+      allow delete: if request.auth != null;
+    }
+
+
+    // =========================
+    // DEFAULT DENY
+    // =========================
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

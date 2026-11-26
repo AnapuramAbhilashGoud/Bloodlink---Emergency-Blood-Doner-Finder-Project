@@ -1,0 +1,3507 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Donor Dashboard - BloodLink</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f5f7fb;
+            color: #222;
+        }
+
+        /* HEADER */
+
+        .header {
+            background: linear-gradient(135deg, #b30000, #e60000);
+            color: white;
+            padding: 20px 40px;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            box-shadow: 0 3px 12px rgba(0,0,0,0.15);
+        }
+
+        .header h1 {
+            font-size: 28px;
+        }
+
+        .header p {
+            margin-top: 5px;
+            opacity: 0.9;
+        }
+
+        .logout-btn {
+            background: white;
+            color: #c40000;
+
+            border: none;
+            padding: 10px 20px;
+
+            border-radius: 8px;
+
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .logout-btn:hover {
+            background: #f2f2f2;
+        }
+
+
+        /* MAIN */
+
+        .container {
+            width: 92%;
+            max-width: 1200px;
+
+            margin: 30px auto;
+        }
+
+        .welcome {
+            margin-bottom: 25px;
+        }
+
+        .welcome h2 {
+            font-size: 28px;
+            color: #333;
+        }
+
+        .welcome p {
+            margin-top: 7px;
+            color: #666;
+        }
+
+
+        /* CARD */
+
+        .card {
+            background: white;
+
+            border-radius: 15px;
+
+            padding: 25px;
+
+            margin-bottom: 25px;
+
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        .card h3 {
+            color: #c40000;
+
+            margin-bottom: 20px;
+
+            font-size: 21px;
+        }
+
+
+        /* DONOR INFORMATION */
+
+        .info-grid {
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 18px;
+        }
+
+        .info-box {
+            background: #f8f9fc;
+
+            border: 1px solid #e5e7eb;
+
+            padding: 17px;
+
+            border-radius: 10px;
+        }
+
+        .info-box strong {
+            display: block;
+
+            color: #555;
+
+            font-size: 14px;
+
+            margin-bottom: 7px;
+        }
+
+        .info-box span {
+            font-size: 16px;
+
+            color: #222;
+
+            word-break: break-word;
+        }
+
+
+        /* EDIT BUTTON */
+
+        .edit-btn {
+            margin-top: 10px;
+
+            border: none;
+
+            background: #e60000;
+
+            color: white;
+
+            padding: 7px 12px;
+
+            border-radius: 6px;
+
+            cursor: pointer;
+
+            font-size: 13px;
+        }
+
+        .edit-btn:hover {
+            background: #b30000;
+        }
+
+
+        /* EDIT AREA */
+
+        .edit-area {
+            display: none;
+
+            margin-top: 20px;
+
+            background: #fff5f5;
+
+            border: 1px solid #ffd1d1;
+
+            padding: 20px;
+
+            border-radius: 10px;
+        }
+
+        .edit-area input {
+            width: 100%;
+
+            padding: 12px;
+
+            border: 1px solid #ccc;
+
+            border-radius: 7px;
+
+            margin-bottom: 10px;
+        }
+
+        .save-profile-btn {
+            background: #198754;
+
+            color: white;
+
+            border: none;
+
+            padding: 10px 18px;
+
+            border-radius: 7px;
+
+            cursor: pointer;
+        }
+
+
+        /* FORM */
+
+        .form-grid {
+            display: grid;
+
+            grid-template-columns:
+                repeat(2, 1fr);
+
+            gap: 20px;
+        }
+
+        .form-group label {
+            display: block;
+
+            font-weight: bold;
+
+            margin-bottom: 8px;
+
+            color: #444;
+        }
+
+        .form-group input,
+        .form-group select {
+
+            width: 100%;
+
+            padding: 12px;
+
+            border: 1px solid #ccc;
+
+            border-radius: 8px;
+
+            background: white;
+
+            font-size: 15px;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+
+            outline: none;
+
+            border-color: #e60000;
+        }
+
+
+        /* SAVE */
+
+        .save-btn {
+
+            margin-top: 22px;
+
+            background: #e60000;
+
+            color: white;
+
+            border: none;
+
+            padding: 12px 25px;
+
+            border-radius: 8px;
+
+            cursor: pointer;
+
+            font-weight: bold;
+        }
+
+        .save-btn:hover {
+            background: #b30000;
+        }
+
+
+        /* MESSAGE */
+
+        .message {
+
+            margin-top: 15px;
+
+            padding: 12px;
+
+            border-radius: 7px;
+
+            display: none;
+        }
+
+        .success {
+
+            background: #d1e7dd;
+
+            color: #0f5132;
+        }
+
+        .error {
+
+            background: #f8d7da;
+
+            color: #842029;
+        }
+
+
+        /* ELIGIBILITY */
+
+        .eligibility {
+
+            padding: 20px;
+
+            border-radius: 10px;
+
+            background: #f8f9fc;
+        }
+
+        .eligible {
+
+            color: #198754;
+
+            font-weight: bold;
+        }
+
+        .not-eligible {
+
+            color: #dc3545;
+
+            font-weight: bold;
+        }
+
+
+        /* FEATURE BOX */
+
+        .feature-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 20px;
+        }
+
+        .feature-box {
+
+            background: #f8f9fc;
+
+            padding: 22px;
+
+            border-radius: 12px;
+
+            border: 1px solid #e5e7eb;
+        }
+
+        .feature-box h4 {
+
+            color: #c40000;
+
+            margin-bottom: 10px;
+        }
+
+        .feature-box p {
+
+            color: #666;
+
+            line-height: 1.5;
+        }
+
+
+        /* EMERGENCY REQUEST */
+
+        .emergency-request {
+
+            background: #fff5f5;
+
+            border: 1px solid #ffcaca;
+
+            border-left: 5px solid #e60000;
+
+            padding: 20px;
+
+            border-radius: 10px;
+
+            margin-bottom: 15px;
+        }
+
+        .emergency-request h4 {
+
+            color: #c40000;
+
+            margin-bottom: 15px;
+
+            font-size: 18px;
+        }
+
+        .emergency-details {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(2, 1fr);
+
+            gap: 10px;
+
+            margin-bottom: 15px;
+        }
+
+        .emergency-detail {
+
+            background: white;
+
+            border: 1px solid #eee;
+
+            padding: 10px;
+
+            border-radius: 7px;
+        }
+
+        .emergency-detail strong {
+
+            display: block;
+
+            color: #555;
+
+            font-size: 13px;
+
+            margin-bottom: 4px;
+        }
+
+        .emergency-detail span {
+
+            color: #222;
+
+            font-size: 15px;
+
+        }
+
+        .emergency-status {
+
+            display: inline-block;
+
+            background: #fff3cd;
+
+            color: #664d03;
+
+            padding: 6px 12px;
+
+            border-radius: 20px;
+
+            font-size: 13px;
+
+            font-weight: bold;
+
+        }
+
+        .refresh-btn {
+
+            background: #e60000;
+
+            color: white;
+
+            border: none;
+
+            padding: 9px 16px;
+
+            border-radius: 7px;
+
+            cursor: pointer;
+
+            margin-bottom: 15px;
+
+            font-weight: bold;
+
+        }
+
+        .refresh-btn:hover {
+
+            background: #b30000;
+
+        }
+
+
+        /* HERO */
+
+        .badge-box {
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #fff7d6,
+                    #fff
+                );
+
+            border: 1px solid #f0d66b;
+
+            padding: 20px;
+
+            border-radius: 12px;
+        }
+
+        .progress-container {
+
+            margin-top: 15px;
+
+            background: #ddd;
+
+            height: 12px;
+
+            border-radius: 10px;
+
+            overflow: hidden;
+        }
+
+        .progress-bar {
+
+            height: 100%;
+
+            background: #e60000;
+
+            width: 0%;
+
+            transition: width 0.4s ease;
+        }
+
+        .empty {
+
+            color: #777;
+
+            padding: 10px 0;
+        }
+
+
+
+        /* DONATION REQUEST */
+        .donation-option-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-bottom: 18px;
+        }
+        .donation-option {
+            border: 1px solid #e5bcbc;
+            background: #fff8f8;
+            color: #b30000;
+            border-radius: 10px;
+            padding: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .donation-option.active {
+            background: #c40000;
+            color: white;
+            border-color: #c40000;
+        }
+        .donation-form {
+            display: none;
+            margin-top: 15px;
+            padding: 20px;
+            background: #fffafa;
+            border: 1px solid #ffd1d1;
+            border-radius: 10px;
+        }
+        .donation-form .form-grid {
+            margin-top: 15px;
+        }
+        .donation-help {
+            color: #666;
+            margin: 8px 0 15px;
+            line-height: 1.5;
+        }
+
+        /* DONATION HISTORY */
+        .donation-history-item {
+            background: #f8f9fc;
+            border: 1px solid #e5e7eb;
+            border-left: 5px solid #198754;
+            border-radius: 10px;
+            padding: 18px;
+            margin-bottom: 14px;
+        }
+        .donation-history-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+            margin-top: 12px;
+        }
+        .donation-history-detail {
+            background: #fff;
+            border: 1px solid #eee;
+            border-radius: 7px;
+            padding: 10px;
+            overflow-wrap: anywhere;
+        }
+        .donation-history-detail strong {
+            display: block;
+            color: #555;
+            font-size: 13px;
+            margin-bottom: 5px;
+        }
+        .donation-history-detail span {
+            color: #222;
+            font-size: 15px;
+        }
+        .donation-history-status {
+            display: inline-block;
+            background: #d1e7dd;
+            color: #0f5132;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+        @media(max-width:900px) {
+            .donation-history-grid { grid-template-columns: 1fr; }
+        }
+        @media(max-width:900px) {
+            .donation-option-grid { grid-template-columns: 1fr; }
+        }
+
+
+
+        /* NEARBY HOSPITALS, BLOOD BANKS AND GOOGLE MAPS */
+        .nearby-search-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .nearby-place-box {
+            background: #f8f9fc;
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 22px;
+        }
+
+        .nearby-place-box h4 {
+            color: #c40000;
+            margin-bottom: 10px;
+            font-size: 18px;
+        }
+
+        .nearby-place-box p {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .nearby-map-btn {
+            display: inline-block;
+            background: #c40000;
+            color: white;
+            padding: 11px 16px;
+            border-radius: 7px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .nearby-map-btn:hover { background: #990000; }
+
+        .nearby-location {
+            background: #fff5f5;
+            padding: 13px;
+            border-radius: 8px;
+            margin-bottom: 18px;
+            color: #444;
+        }
+
+        .map-container {
+            width: 100%;
+            height: 430px;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid #ddd;
+            background: #f8f9fc;
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        .map-tabs {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 15px;
+        }
+
+        .map-tab {
+            padding: 10px 17px;
+            border: 1px solid #c40000;
+            background: white;
+            color: #c40000;
+            border-radius: 7px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .map-tab.active {
+            background: #c40000;
+            color: white;
+        }
+
+        /* MOBILE */
+
+        @media(max-width:900px) {
+
+            .info-grid,
+            .form-grid,
+            .feature-grid,
+            .emergency-details {
+
+                grid-template-columns: 1fr;
+            }
+
+            .header {
+
+                padding: 18px;
+            }
+
+            .header h1 {
+
+                font-size: 22px;
+            }
+
+            .container {
+
+                width: 94%;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- HEADER -->
+
+<div class="header">
+
+    <div>
+
+        <h1>🩸 BloodLink</h1>
+
+        <p>Donor Dashboard</p>
+
+    </div>
+
+
+    <button
+        class="logout-btn"
+        onclick="logout()">
+
+        Logout
+
+    </button>
+
+</div>
+
+
+
+<div class="container">
+
+
+    <!-- WELCOME -->
+
+    <div class="welcome">
+
+        <h2>
+            Welcome,
+            <span id="welcomeName">
+                Donor
+            </span>
+            👋
+        </h2>
+
+        <p>
+            Manage your donor information and blood donation details.
+        </p>
+
+    </div>
+
+
+
+    <!-- DONOR INFORMATION -->
+
+    <div class="card">
+
+        <h3>
+            👤 Donor Information
+        </h3>
+
+
+        <div class="info-grid">
+
+
+            <!-- NAME -->
+
+            <div class="info-box">
+
+                <strong>
+                    Full Name
+                </strong>
+
+                <span id="displayName">
+                    Not available
+                </span>
+
+                <br>
+
+                <button
+                    class="edit-btn"
+                    onclick="editName()">
+
+                    Edit Name
+
+                </button>
+
+            </div>
+
+
+
+            <!-- EMAIL -->
+
+            <div class="info-box">
+
+                <strong>
+                    Email
+                </strong>
+
+                <span id="displayEmail">
+                    Not available
+                </span>
+
+            </div>
+
+
+
+            <!-- PHONE -->
+
+            <div class="info-box">
+
+                <strong>
+                    Phone Number
+                </strong>
+
+                <span id="displayPhone">
+                    Not available
+                </span>
+
+                <br>
+
+                <button
+                    class="edit-btn"
+                    onclick="editPhone()">
+
+                    Edit Phone
+
+                </button>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- EDIT PROFILE -->
+
+        <div
+            class="edit-area"
+            id="editArea">
+
+
+            <input
+                type="text"
+                id="editNameInput"
+                placeholder="Enter your full name">
+
+
+            <input
+                type="text"
+                id="editPhoneInput"
+                placeholder="Enter 10-digit phone number"
+                maxlength="10"
+                inputmode="numeric">
+
+
+            <button
+                class="save-profile-btn"
+                onclick="saveProfile()">
+
+                Save Profile
+
+            </button>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- BLOOD DETAILS -->
+
+    <div class="card">
+
+        <h3>
+            🩸 Blood Donor Details
+        </h3>
+
+
+        <div class="form-grid">
+
+
+            <!-- BLOOD GROUP -->
+
+            <div class="form-group">
+
+                <label>
+                    Blood Group
+                </label>
+
+                <select id="bloodGroup">
+
+                    <option value="">
+                        Select Blood Group
+                    </option>
+
+                    <option value="A+">
+                        A+
+                    </option>
+
+                    <option value="A-">
+                        A-
+                    </option>
+
+                    <option value="B+">
+                        B+
+                    </option>
+
+                    <option value="B-">
+                        B-
+                    </option>
+
+                    <option value="AB+">
+                        AB+
+                    </option>
+
+                    <option value="AB-">
+                        AB-
+                    </option>
+
+                    <option value="O+">
+                        O+
+                    </option>
+
+                    <option value="O-">
+                        O-
+                    </option>
+
+                </select>
+
+            </div>
+
+
+
+            <!-- STATE -->
+
+            <div class="form-group">
+
+                <label>
+                    State / Union Territory
+                </label>
+
+                <select id="state">
+
+                    <option value="">
+                        Select State / UT
+                    </option>
+
+                    <option value="Andhra Pradesh">
+                        Andhra Pradesh
+                    </option>
+
+                    <option value="Arunachal Pradesh">
+                        Arunachal Pradesh
+                    </option>
+
+                    <option value="Assam">
+                        Assam
+                    </option>
+
+                    <option value="Bihar">
+                        Bihar
+                    </option>
+
+                    <option value="Chhattisgarh">
+                        Chhattisgarh
+                    </option>
+
+                    <option value="Goa">
+                        Goa
+                    </option>
+
+                    <option value="Gujarat">
+                        Gujarat
+                    </option>
+
+                    <option value="Haryana">
+                        Haryana
+                    </option>
+
+                    <option value="Himachal Pradesh">
+                        Himachal Pradesh
+                    </option>
+
+                    <option value="Jharkhand">
+                        Jharkhand
+                    </option>
+
+                    <option value="Karnataka">
+                        Karnataka
+                    </option>
+
+                    <option value="Kerala">
+                        Kerala
+                    </option>
+
+                    <option value="Madhya Pradesh">
+                        Madhya Pradesh
+                    </option>
+
+                    <option value="Maharashtra">
+                        Maharashtra
+                    </option>
+
+                    <option value="Manipur">
+                        Manipur
+                    </option>
+
+                    <option value="Meghalaya">
+                        Meghalaya
+                    </option>
+
+                    <option value="Mizoram">
+                        Mizoram
+                    </option>
+
+                    <option value="Nagaland">
+                        Nagaland
+                    </option>
+
+                    <option value="Odisha">
+                        Odisha
+                    </option>
+
+                    <option value="Punjab">
+                        Punjab
+                    </option>
+
+                    <option value="Rajasthan">
+                        Rajasthan
+                    </option>
+
+                    <option value="Sikkim">
+                        Sikkim
+                    </option>
+
+                    <option value="Tamil Nadu">
+                        Tamil Nadu
+                    </option>
+
+                    <option value="Telangana">
+                        Telangana
+                    </option>
+
+                    <option value="Tripura">
+                        Tripura
+                    </option>
+
+                    <option value="Uttar Pradesh">
+                        Uttar Pradesh
+                    </option>
+
+                    <option value="Uttarakhand">
+                        Uttarakhand
+                    </option>
+
+                    <option value="West Bengal">
+                        West Bengal
+                    </option>
+
+                    <option value="Andaman and Nicobar Islands">
+                        Andaman and Nicobar Islands
+                    </option>
+
+                    <option value="Chandigarh">
+                        Chandigarh
+                    </option>
+
+                    <option value="Dadra and Nagar Haveli and Daman and Diu">
+                        Dadra and Nagar Haveli and Daman and Diu
+                    </option>
+
+                    <option value="Delhi">
+                        Delhi
+                    </option>
+
+                    <option value="Jammu and Kashmir">
+                        Jammu and Kashmir
+                    </option>
+
+                    <option value="Ladakh">
+                        Ladakh
+                    </option>
+
+                    <option value="Lakshadweep">
+                        Lakshadweep
+                    </option>
+
+                    <option value="Puducherry">
+                        Puducherry
+                    </option>
+
+                </select>
+
+            </div>
+
+
+
+            <!-- DISTRICT -->
+
+            <div class="form-group">
+
+                <label>
+                    District
+                </label>
+
+                <select
+                    id="district"
+                    disabled>
+
+                    <option value="">
+                        Select State First
+                    </option>
+
+                </select>
+
+            </div>
+
+
+
+        </div>
+
+
+        <button
+            class="save-btn"
+            onclick="saveDonorDetails()">
+
+            Save Donor Details
+
+        </button>
+
+
+        <div
+            id="donorMessage"
+            class="message">
+
+        </div>
+
+    </div>
+
+
+
+    <!-- ELIGIBILITY -->
+
+    <div class="card">
+
+        <h3>
+            ✅ Donation Eligibility
+        </h3>
+
+        <div class="eligibility">
+
+            <p id="eligibilityText">
+
+                Eligibility will be calculated from your approved donation history.
+
+            </p>
+
+        </div>
+
+    </div>
+
+
+
+
+    <!-- DONATION REQUEST -->
+    <div class="card">
+        <h3>🩸 Ready to Donate?</h3>
+        <p class="donation-help">Choose where you are willing to donate. Your request will be sent to the admin for verification.</p>
+
+        <div class="donation-option-grid">
+            <button type="button" class="donation-option" id="patientOption"
+                onclick="selectDonationType('patient')">Go to the Patient</button>
+            <button type="button" class="donation-option" id="hospitalOption"
+                onclick="selectDonationType('hospital')">Go to the Hospital</button>
+        </div>
+
+        <form id="donationRequestForm" class="donation-form">
+            <input type="hidden" id="donationType" name="donationType">
+
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="donationBloodGroup">Your Blood Group</label>
+                    <select id="donationBloodGroup" required>
+                        <option value="">Select blood group</option>
+                        <option>A+</option><option>A-</option>
+                        <option>B+</option><option>B-</option>
+                        <option>AB+</option><option>AB-</option>
+                        <option>O+</option><option>O-</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="donationPhone">Your Contact Number</label>
+                    <input id="donationPhone" type="tel" inputmode="numeric" maxlength="10"
+                        placeholder="10-digit phone number" required>
+                </div>
+            </div>
+
+            <div id="patientFields" style="display:none;">
+                <h4 style="margin:18px 0 10px;color:#c40000;">Patient Details</h4>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="patientName">Patient Name</label>
+                        <input id="patientName" type="text" placeholder="Patient's name">
+                    </div>
+                    <div class="form-group">
+                        <label for="patientPhone">Patient / Attender Contact</label>
+                        <input id="patientPhone" type="tel" maxlength="10" inputmode="numeric"
+                            placeholder="10-digit phone number">
+                    </div>
+                    <div class="form-group">
+                        <label for="patientHospital">Hospital Name</label>
+                        <input id="patientHospital" type="text" placeholder="Hospital name">
+                    </div>
+                    <div class="form-group">
+                        <label for="patientLocation">Hospital Address / Location</label>
+                        <input id="patientLocation" type="text" placeholder="Area, district">
+                    </div>
+                </div>
+            </div>
+
+            <div id="hospitalFields" style="display:none;">
+                <h4 style="margin:18px 0 10px;color:#c40000;">Hospital Details</h4>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="hospitalName">Hospital / Blood Bank Name</label>
+                        <input id="hospitalName" type="text" placeholder="Hospital name">
+                    </div>
+                    <div class="form-group">
+                        <label for="hospitalLocation">Hospital Address / Location</label>
+                        <input id="hospitalLocation" type="text" placeholder="Area, district">
+                    </div>
+                    <div class="form-group">
+                        <label for="hospitalContact">Hospital Contact Number</label>
+                        <input id="hospitalContact" type="tel" maxlength="10" inputmode="numeric"
+                            placeholder="10-digit phone number">
+                    </div>
+                </div>
+            </div>
+
+            <button type="submit" class="save-btn">Submit Donation Request</button>
+            <div id="donationRequestMessage" class="message" role="status"></div>
+        </form>
+    </div>
+
+    <!-- EMERGENCY -->
+
+    <div class="card">
+
+        <h3>
+            🚨 Emergency Blood Requests
+        </h3>
+
+
+        <button
+            class="refresh-btn"
+            onclick="loadEmergencyRequests()">
+
+            🔄 Refresh Requests
+
+        </button>
+
+
+        <div id="emergencyRequestsContainer">
+
+            <div class="feature-box">
+
+                <h4>
+                    Emergency Requests
+                </h4>
+
+                <p>
+                    Emergency blood requests matching your
+                    blood group and location will appear here.
+                </p>
+
+                <p class="empty">
+                    Loading emergency requests...
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- STATISTICS -->
+
+    <div class="card">
+
+        <h3>
+            📊 Donation Statistics
+        </h3>
+
+
+        <div class="feature-grid">
+
+
+            <div class="feature-box">
+
+                <h4>
+                    Total Donations
+                </h4>
+
+                <p>
+
+                    <strong id="donationCount">
+                        0
+                    </strong>
+
+                    donations recorded.
+
+                </p>
+
+            </div>
+
+
+
+            <div class="feature-box">
+
+                <h4>
+                    Last Donation
+                </h4>
+
+                <p id="lastDonationDisplay">
+                    Not available
+                </p>
+
+            </div>
+
+
+
+            <div class="feature-box">
+
+                <h4>
+                    Current Status
+                </h4>
+
+                <p id="currentStatus">
+                    Not available
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- HERO DONOR -->
+
+    <div class="card">
+
+        <h3>
+            🏆 Hero Donor
+        </h3>
+
+
+        <div class="badge-box">
+
+            <h4 id="heroTitle">
+                BloodLink Donor
+            </h4>
+
+            <p id="heroText">
+
+                Donate 5 times to become a Hero Donor.
+
+            </p>
+
+
+            <div class="progress-container">
+
+                <div
+                    class="progress-bar"
+                    id="heroProgress">
+                </div>
+
+            </div>
+
+
+            <p style="margin-top:10px;">
+
+                <span id="heroCount">
+                    0
+                </span>
+
+                / 5 donations
+
+            </p>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- HISTORY -->
+
+    <div class="card">
+
+        <h3>📜 Donation History</h3>
+
+        <button type="button" class="refresh-btn" onclick="loadDonationHistory()">
+            🔄 Refresh Donation History
+        </button>
+
+        <div id="donationHistoryContainer" aria-live="polite">
+            <p class="empty">Loading your donation history...</p>
+        </div>
+
+    </div>
+
+
+
+    <!-- NEARBY HOSPITALS AND BLOOD BANKS -->
+
+    <div class="card">
+        <h3>🏥 Nearby Hospitals & Blood Banks</h3>
+
+        <div class="nearby-location">
+            <strong>📍 Selected Location:</strong>
+            <span id="nearbySelectedLocation">
+                Please select your state and district in Blood Donor Details.
+            </span>
+        </div>
+
+        <div class="nearby-search-grid">
+            <div class="nearby-place-box">
+                <h4>🏥 Nearby Hospitals</h4>
+                <p>Find hospitals around your selected district. View available places, locations and directions on Google Maps.</p>
+                <a href="#" id="hospitalMapsLink" class="nearby-map-btn" target="_blank" rel="noopener noreferrer">Search Nearby Hospitals</a>
+            </div>
+
+            <div class="nearby-place-box">
+                <h4>🩸 Nearby Blood Banks</h4>
+                <p>Find blood banks around your selected district. Check their locations and directions on Google Maps.</p>
+                <a href="#" id="bloodBankMapsLink" class="nearby-map-btn" target="_blank" rel="noopener noreferrer">Search Nearby Blood Banks</a>
+            </div>
+        </div>
+
+        <h4 style="color:#c40000;margin-bottom:12px;">🗺️ Google Maps</h4>
+
+        <div class="map-tabs">
+            <button type="button" class="map-tab active" id="hospitalMapTab" onclick="showNearbyMap('hospital')">Hospitals Map</button>
+            <button type="button" class="map-tab" id="bloodBankMapTab" onclick="showNearbyMap('bloodbank')">Blood Banks Map</button>
+        </div>
+
+        <div class="map-container">
+            <iframe id="nearbyGoogleMap" title="Nearby hospitals and blood banks map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="about:blank"></iframe>
+        </div>
+
+        <p id="nearbyMapMessage" class="empty" style="margin-top:12px;">
+            Save your state and district to search nearby places.
+        </p>
+    </div>
+
+</div>
+
+
+
+<!-- FIREBASE -->
+
+<script type="module">
+
+
+import {
+    auth,
+    db
+}
+from "./js/firebase-config.js";
+
+
+import {
+    onAuthStateChanged,
+    updateProfile
+}
+from
+"https://www.gstatic.com/firebasejs/12.0.0/firebase-auth.js";
+
+
+import {
+    doc,
+    getDoc,
+    setDoc,
+    collection,
+    query,
+    where,
+    getDocs,
+    addDoc,
+    serverTimestamp
+}
+from
+"https://www.gstatic.com/firebasejs/12.0.0/firebase-firestore.js";
+
+
+
+let currentUser = null;
+
+
+
+/*
+====================================================
+DISTRICT DATA
+====================================================
+*/
+
+
+let districtData = {};
+
+
+
+async function loadDistrictData() {
+
+    try {
+
+        const response = await fetch(
+            "https://raw.githubusercontent.com/KTBsomen/Indian-state-district-json/main/india-states-districts-latest.json"
+        );
+
+
+        if (!response.ok) {
+
+            throw new Error(
+                "District file could not be loaded."
+            );
+
+        }
+
+
+        const data =
+            await response.json();
+
+
+        console.log(
+            "District dataset loaded:",
+            data
+        );
+
+
+        if (Array.isArray(data)) {
+
+            data.forEach(item => {
+
+                if (
+                    item.state &&
+                    Array.isArray(item.districts)
+                ) {
+
+                    districtData[
+                        item.state.trim()
+                    ] =
+                        item.districts;
+
+                }
+
+            });
+
+        }
+
+        else if (
+            data &&
+            Array.isArray(data.states)
+        ) {
+
+            data.states.forEach(item => {
+
+                if (
+                    item.state &&
+                    Array.isArray(item.districts)
+                ) {
+
+                    districtData[
+                        item.state.trim()
+                    ] =
+                        item.districts;
+
+                }
+
+            });
+
+        }
+
+
+        console.log(
+            "Available states in district data:",
+            Object.keys(districtData)
+        );
+
+
+        const state =
+            document
+                .getElementById("state")
+                .value;
+
+
+        if (state) {
+
+            loadDistricts(state);
+            updateNearbyPlaces();
+
+        } else {
+            updateNearbyPlaces();
+        }
+
+    }
+
+
+    catch (error) {
+
+        console.error(
+            "District data error:",
+            error
+        );
+
+
+        districtData["Telangana"] = [
+
+            "Adilabad",
+            "Bhadradri Kothagudem",
+            "Hanamkonda",
+            "Hyderabad",
+            "Jagtial",
+            "Jangaon",
+            "Jayashankar Bhupalpally",
+            "Jogulamba Gadwal",
+            "Kamareddy",
+            "Karimnagar",
+            "Khammam",
+            "Komaram Bheem Asifabad",
+            "Mahabubabad",
+            "Mahabubnagar",
+            "Mancherial",
+            "Medak",
+            "Medchal-Malkajgiri",
+            "Mulugu",
+            "Nagarkurnool",
+            "Nalgonda",
+            "Narayanpet",
+            "Nirmal",
+            "Nizamabad",
+            "Peddapalli",
+            "Rajanna Sircilla",
+            "Rangareddy",
+            "Sangareddy",
+            "Siddipet",
+            "Suryapet",
+            "Vikarabad",
+            "Wanaparthy",
+            "Warangal",
+            "Yadadri Bhuvanagiri"
+
+        ];
+
+
+        const state =
+            document
+                .getElementById("state")
+                .value;
+
+
+        if (state) {
+
+            loadDistricts(state);
+
+        }
+
+    }
+
+}
+
+
+
+/*
+====================================================
+LOAD DISTRICTS
+====================================================
+*/
+
+
+function loadDistricts(
+    stateName,
+    selectedDistrict = ""
+) {
+
+
+    const district =
+        document
+            .getElementById("district");
+
+
+    district.innerHTML = "";
+
+
+    const firstOption =
+        document.createElement("option");
+
+
+    firstOption.value = "";
+
+
+    firstOption.textContent =
+        "Select District";
+
+
+    district.appendChild(
+        firstOption
+    );
+
+
+    if (!stateName) {
+
+        district.disabled = true;
+
+        firstOption.textContent =
+            "Select State First";
+
+        return;
+
+    }
+
+
+    let districts =
+        districtData[stateName];
+
+
+    if (!districts) {
+
+        const key =
+            Object.keys(
+                districtData
+            ).find(
+                item =>
+                    item
+                        .toLowerCase()
+                        .trim() ===
+                    stateName
+                        .toLowerCase()
+                        .trim()
+            );
+
+
+        if (key) {
+
+            districts =
+                districtData[key];
+
+        }
+
+    }
+
+
+    if (
+        !districts ||
+        !Array.isArray(districts)
+    ) {
+
+        district.disabled = true;
+
+
+        const option =
+            document.createElement("option");
+
+
+        option.value = "";
+
+
+        option.textContent =
+            "Districts not available";
+
+
+        district.appendChild(
+            option
+        );
+
+
+        return;
+
+    }
+
+
+    district.disabled = false;
+
+
+    districts =
+        [...districts].sort(
+            (a, b) =>
+                a.localeCompare(b)
+        );
+
+
+    districts.forEach(
+        districtName => {
+
+
+            const option =
+                document.createElement(
+                    "option"
+                );
+
+
+            option.value =
+                districtName;
+
+
+            option.textContent =
+                districtName;
+
+
+            if (
+                selectedDistrict &&
+                districtName ===
+                selectedDistrict
+            ) {
+
+                option.selected = true;
+
+            }
+
+
+            district.appendChild(
+                option
+            );
+
+        }
+    );
+
+}
+
+
+
+/*
+====================================================
+STATE CHANGE
+====================================================
+*/
+
+
+document
+    .getElementById("state")
+    .addEventListener(
+        "change",
+        function() {
+
+            loadDistricts(
+                this.value
+            );
+
+        }
+    );
+
+
+
+/*
+====================================================
+AUTH CHECK
+====================================================
+*/
+
+
+onAuthStateChanged(
+    auth,
+    async function(user) {
+
+
+        if (!user) {
+
+            window.location.href =
+                "/login.html";
+
+            return;
+
+        }
+
+
+        currentUser =
+            user;
+
+
+        document
+            .getElementById(
+                "displayEmail"
+            )
+            .textContent =
+            user.email ||
+            "Not available";
+
+
+        try {
+
+
+            const userRef =
+                doc(
+                    db,
+                    "users",
+                    user.uid
+                );
+
+
+            const snapshot =
+                await getDoc(
+                    userRef
+                );
+
+
+            if (
+                snapshot.exists()
+            ) {
+
+
+                const data =
+                    snapshot.data();
+
+
+                /*
+                NAME
+                */
+
+                const name =
+                    data.name ||
+                    user.displayName ||
+                    "";
+
+
+                if (name) {
+
+                    document
+                        .getElementById(
+                            "displayName"
+                        )
+                        .textContent =
+                        name;
+
+
+                    document
+                        .getElementById(
+                            "welcomeName"
+                        )
+                        .textContent =
+                        name;
+
+
+                    document
+                        .getElementById(
+                            "editNameInput"
+                        )
+                        .value =
+                        name;
+
+                }
+
+
+
+                /*
+                PHONE
+                */
+
+                const phone =
+                    data.phone ||
+                    "";
+
+
+                if (phone) {
+
+                    document
+                        .getElementById(
+                            "displayPhone"
+                        )
+                        .textContent =
+                        phone;
+
+
+                    document
+                        .getElementById(
+                            "editPhoneInput"
+                        )
+                        .value =
+                        phone;
+
+                }
+
+
+
+                /*
+                BLOOD GROUP
+                */
+
+                if (
+                    data.bloodGroup
+                ) {
+
+                    document
+                        .getElementById(
+                            "bloodGroup"
+                        )
+                        .value =
+                        data.bloodGroup;
+
+                }
+
+
+
+                /*
+                STATE
+                */
+
+                if (
+                    data.state
+                ) {
+
+                    document
+                        .getElementById(
+                            "state"
+                        )
+                        .value =
+                        data.state;
+
+
+                    if (
+                        Object.keys(
+                            districtData
+                        ).length > 0
+                    ) {
+
+                        loadDistricts(
+                            data.state,
+                            data.district ||
+                            ""
+                        );
+
+                    }
+
+                }
+
+
+
+                /*
+                Donation totals are loaded from approved donation
+                history in loadDonationHistory(), not from a
+                manually entered profile date.
+                */
+                document.getElementById("donationCount").textContent = "0";
+                document.getElementById("heroCount").textContent = "0";
+                document.getElementById("heroProgress").style.width = "0%";
+                document.getElementById("lastDonationDisplay").textContent = "Not available";
+                updateEligibility(null);
+
+            }
+
+
+            /*
+            ================================================
+            LOAD EMERGENCY REQUESTS
+            ================================================
+            */
+
+            await loadEmergencyRequests();
+            await loadDonationHistory();
+            updateNearbyPlaces();
+
+
+        }
+
+        catch (error) {
+
+            console.error(
+                "Error loading donor:",
+                error
+            );
+
+        }
+
+    }
+);
+
+
+
+
+/*
+====================================================
+LOAD DONATION HISTORY
+====================================================
+*/
+
+window.loadDonationHistory = async function() {
+    const container = document.getElementById("donationHistoryContainer");
+
+    if (!container) return;
+
+    if (!currentUser) {
+        container.innerHTML = '<p class="empty">Please login to view your donation history.</p>';
+        return;
+    }
+
+    container.innerHTML = '<p class="empty">Loading your donation history...</p>';
+
+    try {
+        // Only approved donation records are counted.
+        const historyQuery = query(
+            collection(db, "donations"),
+            where("donorUid", "==", currentUser.uid)
+        );
+
+        const snapshot = await getDocs(historyQuery);
+
+        const records = snapshot.docs
+            .map(documentSnapshot => ({
+                id: documentSnapshot.id,
+                ...documentSnapshot.data()
+            }))
+            .filter(record => String(record.status || "").toLowerCase() === "approved");
+
+        // Convert Firestore Timestamp, Date, or string values into Date objects.
+        const toDate = value => {
+            if (!value) return null;
+            if (typeof value.toDate === "function") return value.toDate();
+            if (value instanceof Date) return value;
+            if (typeof value === "string" || typeof value === "number") {
+                const parsed = new Date(value);
+                return Number.isNaN(parsed.getTime()) ? null : parsed;
+            }
+            if (typeof value === "object" && typeof value.seconds === "number") {
+                return new Date(value.seconds * 1000);
+            }
+            return null;
+        };
+
+        const getRecordDate = record =>
+            toDate(record.approvedAt) ||
+            toDate(record.donationDate) ||
+            toDate(record.createdAt);
+
+        records.sort((a, b) => {
+            const dateA = getRecordDate(a);
+            const dateB = getRecordDate(b);
+            return (dateB ? dateB.getTime() : 0) - (dateA ? dateA.getTime() : 0);
+        });
+
+        // Keep statistics and eligibility synchronized with approved history.
+        const totalDonations = records.length;
+        document.getElementById("donationCount").textContent = totalDonations;
+        document.getElementById("heroCount").textContent = totalDonations;
+
+        const progress = Math.min((totalDonations / 5) * 100, 100);
+        document.getElementById("heroProgress").style.width = progress + "%";
+
+        if (totalDonations >= 5) {
+            document.getElementById("heroTitle").textContent = "🏆 Hero Donor";
+            document.getElementById("heroText").textContent =
+                "Congratulations! You are a Hero Donor.";
+        } else {
+            document.getElementById("heroTitle").textContent = "BloodLink Donor";
+            document.getElementById("heroText").textContent =
+                `Donate ${5 - totalDonations} more time(s) to become a Hero Donor.`;
+        }
+
+        const latestDonationDate = records.length ? getRecordDate(records[0]) : null;
+
+        document.getElementById("lastDonationDisplay").textContent =
+            latestDonationDate ? formatDate(latestDonationDate) : "No approved donations yet";
+
+        updateEligibility(latestDonationDate);
+
+        if (records.length === 0) {
+            container.innerHTML = `
+                <div class="feature-box">
+                    <h4>No Approved Donations Yet</h4>
+                    <p class="empty">
+                        Your donation history will appear here after the admin approves your donation request.
+                    </p>
+                </div>
+            `;
+            return;
+        }
+
+        container.replaceChildren();
+
+        records.forEach((record, index) => {
+            const card = document.createElement("article");
+            card.className = "donation-history-item";
+
+            const rawDate = getRecordDate(record);
+            const dateText = rawDate
+                ? rawDate.toLocaleString("en-IN", {
+                    day: "2-digit", month: "short", year: "numeric",
+                    hour: "2-digit", minute: "2-digit"
+                })
+                : "Date not available";
+
+            const detail = (label, value) => `
+                <div class="donation-history-detail">
+                    <strong>${escapeHtml(label)}</strong>
+                    <span>${escapeHtml(value || "Not available")}</span>
+                </div>
+            `;
+
+            const donationType = String(record.donationType || "").toLowerCase() === "patient"
+                ? "Go to Patient"
+                : String(record.donationType || "").toLowerCase() === "hospital"
+                    ? "Go to Hospital"
+                    : (record.donationType || "Not available");
+
+            card.innerHTML = `
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+                    <h4 style="color:#198754;margin:0;">Donation #${index + 1}</h4>
+                    <span class="donation-history-status">Approved</span>
+                </div>
+                <div class="donation-history-grid">
+                    ${detail("Blood Group", record.donorBloodGroup)}
+                    ${detail("Donation Type", donationType)}
+                    ${detail("Hospital / Blood Bank", record.hospitalName)}
+                    ${detail("Location", record.location)}
+                    ${detail("Approved On", dateText)}
+                    ${detail("Request ID", record.requestId || record.id)}
+                </div>
+            `;
+
+            container.appendChild(card);
+        });
+
+    } catch (error) {
+        console.error("Donation history loading failed:", error);
+        container.innerHTML = `
+            <div class="feature-box">
+                <h4>Unable to Load Donation History</h4>
+                <p class="empty">${escapeHtml(error.message || "Please try again.")}</p>
+            </div>
+        `;
+    }
+};
+
+
+/*
+====================================================
+LOAD EMERGENCY REQUESTS
+====================================================
+*/
+
+
+window.loadEmergencyRequests =
+async function() {
+
+
+    const container =
+        document.getElementById(
+            "emergencyRequestsContainer"
+        );
+
+
+    if (!currentUser) {
+
+        container.innerHTML = `
+
+            <div class="feature-box">
+
+                <p class="empty">
+                    Please login to view emergency requests.
+                </p>
+
+            </div>
+
+        `;
+
+        return;
+
+    }
+
+
+    const bloodGroup =
+        document
+            .getElementById(
+                "bloodGroup"
+            )
+            .value
+            .trim();
+
+
+    const state =
+        document
+            .getElementById(
+                "state"
+            )
+            .value
+            .trim();
+
+
+    const district =
+        document
+            .getElementById(
+                "district"
+            )
+            .value
+            .trim();
+
+
+    /*
+    Donor details are required
+    for matching requests.
+    */
+
+    if (
+        !bloodGroup ||
+        !state ||
+        !district
+    ) {
+
+        container.innerHTML = `
+
+            <div class="feature-box">
+
+                <h4>
+                    Complete Your Donor Details
+                </h4>
+
+                <p>
+                    Please save your Blood Group,
+                    State and District first.
+                </p>
+
+            </div>
+
+        `;
+
+        return;
+
+    }
+
+
+    container.innerHTML = `
+
+        <div class="feature-box">
+
+            <p class="empty">
+                Loading emergency requests...
+            </p>
+
+        </div>
+
+    `;
+
+
+    try {
+
+
+        /*
+        Query emergency requests
+        matching donor blood group.
+        */
+
+        const requestsQuery =
+            query(
+                collection(
+                    db,
+                    "emergencyRequests"
+                ),
+
+                where(
+                    "bloodGroup",
+                    "==",
+                    bloodGroup
+                ),
+
+                where(
+                    "state",
+                    "==",
+                    state
+                ),
+
+                where(
+                    "district",
+                    "==",
+                    district
+                )
+            );
+
+
+        const snapshot =
+            await getDocs(
+                requestsQuery
+            );
+
+
+        /*
+        No matching requests
+        */
+
+        if (
+            snapshot.empty
+        ) {
+
+            container.innerHTML = `
+
+                <div class="feature-box">
+
+                    <h4>
+                        No Emergency Requests
+                    </h4>
+
+                    <p>
+                        There are currently no emergency
+                        blood requests matching your
+                        blood group and location.
+                    </p>
+
+                    <p class="empty">
+                        Blood Group: ${escapeHtml(bloodGroup)}
+                        <br>
+                        Location: ${escapeHtml(state)},
+                        ${escapeHtml(district)}
+                    </p>
+
+                </div>
+
+            `;
+
+            return;
+
+        }
+
+
+        /*
+        Clear container
+        */
+
+        container.innerHTML = "";
+
+
+        /*
+        Convert Firestore documents
+        into an array.
+        */
+
+        const requests =
+            [];
+
+
+        snapshot.forEach(
+            documentSnapshot => {
+
+                requests.push({
+
+                    id:
+                        documentSnapshot.id,
+
+                    ...documentSnapshot.data()
+
+                });
+
+            }
+        );
+
+
+        /*
+        Show newest requests first.
+        */
+
+        requests.sort(
+            function(a, b) {
+
+                return String(
+                    b.createdAt || ""
+                ).localeCompare(
+                    String(
+                        a.createdAt || ""
+                    )
+                );
+
+            }
+        );
+
+
+        /*
+        Create request cards.
+        */
+
+        requests.forEach(
+            function(request) {
+
+
+                const card =
+                    document.createElement(
+                        "div"
+                    );
+
+
+                card.className =
+                    "emergency-request";
+
+
+                const status =
+                    request.status ||
+                    "Pending";
+
+
+                card.innerHTML = `
+
+                    <h4>
+                        🚨 Emergency Blood Request
+                    </h4>
+
+
+                    <div class="emergency-details">
+
+
+                        <div class="emergency-detail">
+
+                            <strong>
+                                Blood Group
+                            </strong>
+
+                            <span>
+                                ${escapeHtml(
+                                    request.bloodGroup ||
+                                    "Not available"
+                                )}
+                            </span>
+
+                        </div>
+
+
+                        <div class="emergency-detail">
+
+                            <strong>
+                                Required Units
+                            </strong>
+
+                            <span>
+                                ${escapeHtml(
+                                    String(
+                                        request.units ||
+                                        "Not available"
+                                    )
+                                )}
+                            </span>
+
+                        </div>
+
+
+                        <div class="emergency-detail">
+
+                            <strong>
+                                State
+                            </strong>
+
+                            <span>
+                                ${escapeHtml(
+                                    request.state ||
+                                    "Not available"
+                                )}
+                            </span>
+
+                        </div>
+
+
+                        <div class="emergency-detail">
+
+                            <strong>
+                                District
+                            </strong>
+
+                            <span>
+                                ${escapeHtml(
+                                    request.district ||
+                                    "Not available"
+                                )}
+                            </span>
+
+                        </div>
+
+
+                        <div class="emergency-detail">
+
+                            <strong>
+                                Required Date
+                            </strong>
+
+                            <span>
+                                ${escapeHtml(
+                                    request.requiredDate ||
+                                    "Not available"
+                                )}
+                            </span>
+
+                        </div>
+
+
+                        <div class="emergency-detail">
+
+                            <strong>
+                                Hospital
+                            </strong>
+
+                            <span>
+                                ${escapeHtml(
+                                    request.hospital ||
+                                    "Not available"
+                                )}
+                            </span>
+
+                        </div>
+
+
+                        <div class="emergency-detail">
+
+                            <strong>
+                                Hospital Location
+                            </strong>
+
+                            <span>
+                                ${escapeHtml(
+                                    request.location ||
+                                    "Not available"
+                                )}
+                            </span>
+
+                        </div>
+
+
+                        <div class="emergency-detail">
+
+                            <strong>
+                                Seeker Name
+                            </strong>
+
+                            <span>
+                                ${escapeHtml(
+                                    request.seekerName ||
+                                    "Not available"
+                                )}
+                            </span>
+
+                        </div>
+
+
+                        <div class="emergency-detail">
+
+                            <strong>
+                                Seeker Phone
+                            </strong>
+
+                            <span>
+                                ${escapeHtml(
+                                    request.seekerPhone ||
+                                    "Not available"
+                                )}
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <span class="emergency-status">
+
+                        Status:
+                        ${escapeHtml(status)}
+
+                    </span>
+
+                `;
+
+
+                container.appendChild(
+                    card
+                );
+
+            }
+        );
+
+    }
+
+
+    catch (error) {
+
+        console.error(
+            "Emergency request error:",
+            error
+        );
+
+
+        container.innerHTML = `
+
+            <div class="feature-box">
+
+                <h4>
+                    Unable to Load Requests
+                </h4>
+
+                <p class="empty">
+                    ${escapeHtml(
+                        error.message ||
+                        "Please try again."
+                    )}
+                </p>
+
+            </div>
+
+        `;
+
+    }
+
+};
+
+
+
+/*
+====================================================
+ESCAPE HTML
+====================================================
+*/
+
+function escapeHtml(value) {
+
+    return String(value)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+
+}
+
+
+
+/*
+====================================================
+EDIT NAME
+====================================================
+*/
+
+
+window.editName =
+function() {
+
+    document
+        .getElementById(
+            "editArea"
+        )
+        .style.display =
+        "block";
+
+
+    document
+        .getElementById(
+            "editNameInput"
+        )
+        .focus();
+
+};
+
+
+
+/*
+====================================================
+EDIT PHONE
+====================================================
+*/
+
+
+window.editPhone =
+function() {
+
+    document
+        .getElementById(
+            "editArea"
+        )
+        .style.display =
+        "block";
+
+
+    document
+        .getElementById(
+            "editPhoneInput"
+        )
+        .focus();
+
+};
+
+
+
+/*
+====================================================
+SAVE PROFILE
+====================================================
+*/
+
+
+window.saveProfile =
+async function() {
+
+
+    if (!currentUser) {
+
+        return;
+
+    }
+
+
+    const name =
+        document
+            .getElementById(
+                "editNameInput"
+            )
+            .value
+            .trim();
+
+
+    const phone =
+        document
+            .getElementById(
+                "editPhoneInput"
+            )
+            .value
+            .trim();
+
+
+    if (!name) {
+
+        alert(
+            "Please enter your full name."
+        );
+
+        return;
+
+    }
+
+
+    if (
+        phone &&
+        !/^[0-9]{10}$/.test(
+            phone
+        )
+    ) {
+
+        alert(
+            "Phone number must contain exactly 10 digits."
+        );
+
+        return;
+
+    }
+
+
+    try {
+
+
+        await updateProfile(
+            currentUser,
+            {
+                displayName:
+                    name
+            }
+        );
+
+
+        await setDoc(
+            doc(
+                db,
+                "users",
+                currentUser.uid
+            ),
+            {
+
+                name:
+                    name,
+
+                email:
+                    currentUser.email,
+
+                phone:
+                    phone
+
+            },
+
+            {
+                merge: true
+            }
+
+        );
+
+
+        document
+            .getElementById(
+                "displayName"
+            )
+            .textContent =
+            name;
+
+
+        document
+            .getElementById(
+                "welcomeName"
+            )
+            .textContent =
+            name;
+
+
+        document
+            .getElementById(
+                "displayPhone"
+            )
+            .textContent =
+            phone ||
+            "Not available";
+
+
+        document
+            .getElementById(
+                "editArea"
+            )
+            .style.display =
+            "none";
+
+
+        alert(
+            "Profile updated successfully!"
+        );
+
+
+    }
+
+    catch (error) {
+
+        console.error(
+            error
+        );
+
+
+        alert(
+            "Could not update profile: " +
+            error.message
+        );
+
+    }
+
+};
+
+
+
+/*
+====================================================
+SAVE DONOR DETAILS
+====================================================
+*/
+
+
+window.saveDonorDetails =
+async function() {
+
+
+    if (!currentUser) {
+
+        alert(
+            "Please login first."
+        );
+
+        return;
+
+    }
+
+
+    const bloodGroup =
+        document
+            .getElementById(
+                "bloodGroup"
+            )
+            .value;
+
+
+    const state =
+        document
+            .getElementById(
+                "state"
+            )
+            .value;
+
+
+    const district =
+        document
+            .getElementById(
+                "district"
+            )
+            .value;
+
+
+    if (!bloodGroup) {
+
+        showMessage(
+            "Please select your blood group.",
+            "error"
+        );
+
+        return;
+
+    }
+
+
+    if (!state) {
+
+        showMessage(
+            "Please select your State / Union Territory.",
+            "error"
+        );
+
+        return;
+
+    }
+
+
+    if (!district) {
+
+        showMessage(
+            "Please select your district.",
+            "error"
+        );
+
+        return;
+
+    }
+
+
+    try {
+
+
+        await setDoc(
+
+            doc(
+                db,
+                "users",
+                currentUser.uid
+            ),
+
+            {
+
+                name:
+                    document
+                        .getElementById(
+                            "displayName"
+                        )
+                        .textContent,
+
+                email:
+                    currentUser.email,
+
+                phone:
+                    document
+                        .getElementById(
+                            "displayPhone"
+                        )
+                        .textContent,
+
+                bloodGroup:
+                    bloodGroup,
+
+                state:
+                    state,
+
+                district:
+                    district
+
+            },
+
+            {
+                merge: true
+            }
+
+        );
+
+
+        showMessage(
+            "Donor details saved successfully!",
+            "success"
+        );
+
+
+        /*
+        Reload emergency requests
+        after donor details change.
+        */
+
+        await loadEmergencyRequests();
+        updateNearbyPlaces();
+
+
+    }
+
+    catch (error) {
+
+        console.error(
+            error
+        );
+
+
+        showMessage(
+            "Error saving details: " +
+            error.message,
+            "error"
+        );
+
+    }
+
+};
+
+
+
+/*
+====================================================
+MESSAGE
+====================================================
+*/
+
+
+function showMessage(
+    message,
+    type
+) {
+
+
+    const element =
+        document
+            .getElementById(
+                "donorMessage"
+            );
+
+
+    element.textContent =
+        message;
+
+
+    element.className =
+        "message " +
+        type;
+
+
+    element.style.display =
+        "block";
+
+
+    setTimeout(
+        function() {
+
+            element.style.display =
+                "none";
+
+        },
+        4000
+    );
+
+}
+
+
+
+/*
+====================================================
+90 DAY ELIGIBILITY
+====================================================
+*/
+
+
+function updateEligibility(lastDonationDate) {
+    const element = document.getElementById("eligibilityText");
+    const statusElement = document.getElementById("currentStatus");
+
+    if (!lastDonationDate) {
+        element.textContent =
+            "✅ No approved donation is recorded yet. You are eligible to donate.";
+        element.className = "eligible";
+        statusElement.textContent = "Eligible";
+        statusElement.className = "eligible";
+        return;
+    }
+
+    let lastDate = lastDonationDate;
+
+    if (lastDate && typeof lastDate.toDate === "function") {
+        lastDate = lastDate.toDate();
+    } else if (!(lastDate instanceof Date)) {
+        lastDate = new Date(lastDate);
+    }
+
+    if (!(lastDate instanceof Date) || Number.isNaN(lastDate.getTime())) {
+        element.textContent = "Unable to calculate eligibility because the latest approved donation date is invalid.";
+        element.className = "not-eligible";
+        statusElement.textContent = "Unable to calculate";
+        statusElement.className = "not-eligible";
+        return;
+    }
+
+    const lastDateAtMidnight = new Date(
+        lastDate.getFullYear(), lastDate.getMonth(), lastDate.getDate()
+    );
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+
+    const daysPassed = Math.floor(
+        (today.getTime() - lastDateAtMidnight.getTime()) / (1000 * 60 * 60 * 24)
+    );
+
+    if (daysPassed >= 90) {
+        element.textContent = "✅ You are currently eligible to donate blood.";
+        element.className = "eligible";
+        statusElement.textContent = "Eligible";
+        statusElement.className = "eligible";
+    } else {
+        const remaining = Math.max(0, 90 - Math.max(0, daysPassed));
+        element.textContent =
+            `⏳ You are not currently eligible. ${remaining} day(s) remaining before the 90-day period is completed.`;
+        element.className = "not-eligible";
+        statusElement.textContent = "Not Eligible";
+        statusElement.className = "not-eligible";
+    }
+}
+
+
+/*
+====================================================
+FORMAT DATE
+====================================================
+*/
+
+
+function formatDate(dateValue) {
+    if (!dateValue) return "Not available";
+
+    let date = dateValue;
+    if (date && typeof date.toDate === "function") {
+        date = date.toDate();
+    } else if (!(date instanceof Date)) {
+        date = new Date(date);
+    }
+
+    if (!(date instanceof Date) || Number.isNaN(date.getTime())) {
+        return "Not available";
+    }
+
+    return date.toLocaleDateString("en-IN", {
+        day: "2-digit",
+        month: "short",
+        year: "numeric"
+    });
+}
+
+
+/*
+====================================================
+LOGOUT
+====================================================
+*/
+
+
+window.logout =
+function() {
+
+    window.location.href =
+        "/login.html";
+
+};
+
+
+
+
+/* ====================================================
+   DONATION REQUEST FORM
+==================================================== */
+
+window.selectDonationType = function(type) {
+    const isPatient = type === "patient";
+    document.getElementById("donationType").value = type;
+    document.getElementById("patientFields").style.display = isPatient ? "block" : "none";
+    document.getElementById("hospitalFields").style.display = isPatient ? "none" : "block";
+    document.getElementById("patientOption").classList.toggle("active", isPatient);
+    document.getElementById("hospitalOption").classList.toggle("active", !isPatient);
+    document.getElementById("donationRequestForm").style.display = "block";
+
+    ["patientName", "patientPhone", "patientHospital", "patientLocation"].forEach(id => {
+        document.getElementById(id).required = isPatient;
+    });
+    ["hospitalName", "hospitalLocation", "hospitalContact"].forEach(id => {
+        document.getElementById(id).required = !isPatient;
+    });
+};
+
+document.getElementById("donationRequestForm").addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    if (!currentUser) {
+        alert("Please login first.");
+        return;
+    }
+
+    const type = document.getElementById("donationType").value;
+    const bloodGroup = document.getElementById("donationBloodGroup").value;
+    const donorPhone = document.getElementById("donationPhone").value.trim();
+
+    if (!type || !bloodGroup || !/^[0-9]{10}$/.test(donorPhone)) {
+        showDonationRequestMessage("Please select a donation option, blood group, and valid 10-digit phone number.", "error");
+        return;
+    }
+
+    const request = {
+        donorUid: currentUser.uid,
+        donorName: document.getElementById("displayName").textContent.trim(),
+        donorEmail: currentUser.email || "",
+        donorPhone,
+        donorBloodGroup: bloodGroup,
+        donationType: type,
+        status: "Pending Verification",
+        createdAt: serverTimestamp()
+    };
+
+    if (type === "patient") {
+        request.patientName = document.getElementById("patientName").value.trim();
+        request.patientPhone = document.getElementById("patientPhone").value.trim();
+        request.hospitalName = document.getElementById("patientHospital").value.trim();
+        request.location = document.getElementById("patientLocation").value.trim();
+        if (!request.patientName || !/^[0-9]{10}$/.test(request.patientPhone) ||
+            !request.hospitalName || !request.location) {
+            showDonationRequestMessage("Please complete all patient and hospital details. Phone numbers must contain 10 digits.", "error");
+            return;
+        }
+    } else {
+        request.hospitalName = document.getElementById("hospitalName").value.trim();
+        request.location = document.getElementById("hospitalLocation").value.trim();
+        request.hospitalContact = document.getElementById("hospitalContact").value.trim();
+        if (!request.hospitalName || !request.location ||
+            !/^[0-9]{10}$/.test(request.hospitalContact)) {
+            showDonationRequestMessage("Please complete all hospital details. The contact number must contain 10 digits.", "error");
+            return;
+        }
+    }
+
+    const submitButton = this.querySelector('button[type="submit"]');
+    submitButton.disabled = true;
+    submitButton.textContent = "Submitting...";
+
+    try {
+        await addDoc(collection(db, "donationRequests"), request);
+        showDonationRequestMessage("Request submitted. The admin will verify it and update your status.", "success");
+        this.reset();
+        this.style.display = "none";
+        document.getElementById("patientFields").style.display = "none";
+        document.getElementById("hospitalFields").style.display = "none";
+        document.getElementById("patientOption").classList.remove("active");
+        document.getElementById("hospitalOption").classList.remove("active");
+    } catch (error) {
+        console.error("Donation request submission failed:", error);
+        showDonationRequestMessage("Could not submit request: " + (error.message || "Please try again."), "error");
+    } finally {
+        submitButton.disabled = false;
+        submitButton.textContent = "Submit Donation Request";
+    }
+});
+
+function showDonationRequestMessage(message, type) {
+    const element = document.getElementById("donationRequestMessage");
+    element.textContent = message;
+    element.className = "message " + type;
+    element.style.display = "block";
+}
+
+
+
+/* ====================================================
+   NEARBY HOSPITALS, BLOOD BANKS AND GOOGLE MAPS
+==================================================== */
+
+let currentNearbyMapType = "hospital";
+
+function getNearbyLocation() {
+    const state = document.getElementById("state").value.trim();
+    const district = document.getElementById("district").value.trim();
+
+    if (!state || !district) return "";
+    return district + ", " + state + ", India";
+}
+
+function updateNearbyPlaces() {
+    const location = getNearbyLocation();
+    const locationDisplay = document.getElementById("nearbySelectedLocation");
+    const hospitalLink = document.getElementById("hospitalMapsLink");
+    const bloodBankLink = document.getElementById("bloodBankMapsLink");
+    const message = document.getElementById("nearbyMapMessage");
+
+    if (!location) {
+        locationDisplay.textContent = "Please select your state and district in Blood Donor Details.";
+        hospitalLink.href = "#";
+        bloodBankLink.href = "#";
+        document.getElementById("nearbyGoogleMap").src = "about:blank";
+        message.textContent = "Save your state and district to search nearby places.";
+        return;
+    }
+
+    locationDisplay.textContent = location;
+    hospitalLink.href = "https://www.google.com/maps/search/?api=1&query=" +
+        encodeURIComponent("Hospitals near " + location);
+    bloodBankLink.href = "https://www.google.com/maps/search/?api=1&query=" +
+        encodeURIComponent("Blood banks near " + location);
+
+    showNearbyMap(currentNearbyMapType);
+}
+
+window.showNearbyMap = function(type) {
+    currentNearbyMapType = type;
+
+    const location = getNearbyLocation();
+    const map = document.getElementById("nearbyGoogleMap");
+    const message = document.getElementById("nearbyMapMessage");
+    const hospitalTab = document.getElementById("hospitalMapTab");
+    const bloodBankTab = document.getElementById("bloodBankMapTab");
+
+    hospitalTab.classList.toggle("active", type === "hospital");
+    bloodBankTab.classList.toggle("active", type === "bloodbank");
+
+    if (!location) {
+        map.src = "about:blank";
+        message.textContent = "Please select and save your state and district first.";
+        return;
+    }
+
+    const searchText = type === "hospital"
+        ? "Hospitals near " + location
+        : "Blood banks near " + location;
+
+    message.textContent = "Showing the Google Maps search for " +
+        (type === "hospital" ? "hospitals" : "blood banks") + " near " + location + ".";
+
+    map.src = "https://maps.google.com/maps?q=" +
+        encodeURIComponent(searchText) + "&output=embed";
+};
+
+// Refresh the nearby search when the donor changes their location.
+document.getElementById("state").addEventListener("change", updateNearbyPlaces);
+document.getElementById("district").addEventListener("change", updateNearbyPlaces);
+
+
+/*
+====================================================
+START DISTRICT DATA
+====================================================
+*/
+
+
+loadDistrictData();
+
+
+</script>
+
+
+</body>
+
+</html>

@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+```
+<title>BloodLink Dashboard</title>
+
+<style>
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        font-family: Arial, sans-serif;
+    }
+
+    body {
+        min-height: 100vh;
+        background: #f5f7fb;
+    }
+
+    /* Header */
+    .header {
+        height: 70px;
+        background: #b71c1c;
+        color: white;
+
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+
+        padding: 0 50px;
+    }
+
+    .logo {
+        font-size: 25px;
+        font-weight: bold;
+    }
+
+    .logout {
+        background: white;
+        color: #b71c1c;
+        border: none;
+        padding: 10px 22px;
+        border-radius: 8px;
+        font-size: 15px;
+        cursor: pointer;
+        font-weight: bold;
+    }
+
+    .logout:hover {
+        background: #f1f1f1;
+    }
+
+    /* Main */
+    .container {
+        max-width: 1000px;
+        margin: 60px auto;
+        padding: 0 25px;
+        text-align: center;
+    }
+
+    .welcome {
+        margin-bottom: 45px;
+    }
+
+    .welcome h1 {
+        font-size: 36px;
+        color: #222;
+        margin-bottom: 12px;
+    }
+
+    .welcome p {
+        color: #666;
+        font-size: 18px;
+    }
+
+    /* Cards */
+    .cards {
+        display: flex;
+        justify-content: center;
+        gap: 30px;
+        flex-wrap: wrap;
+    }
+
+    .card {
+        background: white;
+        width: 400px;
+        min-height: 280px;
+
+        border-radius: 18px;
+        padding: 35px;
+
+        box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+
+        transition: 0.3s;
+    }
+
+    .card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 12px 30px rgba(0,0,0,0.12);
+    }
+
+    .icon {
+        font-size: 55px;
+        margin-bottom: 18px;
+    }
+
+    .card h2 {
+        font-size: 25px;
+        margin-bottom: 12px;
+        color: #222;
+    }
+
+    .card p {
+        color: #777;
+        font-size: 15px;
+        line-height: 1.5;
+        margin-bottom: 25px;
+    }
+
+    .card button {
+        border: none;
+        padding: 13px 30px;
+        border-radius: 8px;
+        color: white;
+        font-size: 16px;
+        font-weight: bold;
+        cursor: pointer;
+    }
+
+    .donor-btn {
+        background: #c62828;
+    }
+
+    .donor-btn:hover {
+        background: #a91f1f;
+    }
+
+    .seeker-btn {
+        background: #1565c0;
+    }
+
+    .seeker-btn:hover {
+        background: #0d4f9a;
+    }
+
+    /* Mobile */
+    @media (max-width: 700px) {
+
+        .header {
+            padding: 0 20px;
+        }
+
+        .logo {
+            font-size: 21px;
+        }
+
+        .container {
+            margin-top: 40px;
+        }
+
+        .welcome h1 {
+            font-size: 28px;
+        }
+
+        .card {
+            width: 100%;
+        }
+    }
+</style>
+```
+
+</head>
+
+<body>
+
+```
+<!-- Header -->
+<div class="header">
+
+    <div class="logo">
+        🩸 BloodLink
+    </div>
+
+    <button class="logout" onclick="logout()">
+        Logout
+    </button>
+
+</div>
+
+
+<!-- Main Content -->
+<div class="container">
+
+    <div class="welcome">
+
+        <h1>Welcome to BloodLink</h1>
+
+        <p>
+            How would you like to continue?
+        </p>
+
+    </div>
+
+
+    <!-- Dashboard Cards -->
+    <div class="cards">
+
+        <!-- Donor -->
+        <div class="card">
+
+            <div class="icon">
+                🩸
+            </div>
+
+            <h2>Donor Dashboard</h2>
+
+            <p>
+                Register as a blood donor, manage your information,
+                view donation history and help patients in need.
+            </p>
+
+            <button class="donor-btn"
+                    onclick="openDonorDashboard()">
+                Open Donor Dashboard
+            </button>
+
+        </div>
+
+
+        <!-- Seeker -->
+        <div class="card">
+
+            <div class="icon">
+                🚨
+            </div>
+
+            <h2>Seeker Dashboard</h2>
+
+            <p>
+                Search for available blood donors by blood group
+                and city and find help during emergencies.
+            </p>
+
+            <button class="seeker-btn"
+                    onclick="openSeekerDashboard()">
+                Open Seeker Dashboard
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+    function openDonorDashboard() {
+        window.location.href = "/donor-dashboard.html";
+    }
+
+    function openSeekerDashboard() {
+        window.location.href = "/seeker-dashboard.html";
+    }
+
+    function logout() {
+        window.location.href = "/login.html";
+    }
+
+</script>
+```
+
+</body>
+</html>

@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>BloodLink - Admin Login</title>
+
+
+    <!-- Bootstrap -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
+    <!-- Bootstrap Icons -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+        rel="stylesheet"
+    >
+
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+
+        body {
+
+            margin: 0;
+
+            min-height: 100vh;
+
+            font-family: Arial, sans-serif;
+
+            background: linear-gradient(
+                135deg,
+                #fff1f1,
+                #ffe0e0
+            );
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+        }
+
+
+        .login-wrapper {
+
+            width: 100%;
+
+            max-width: 430px;
+
+            padding: 20px;
+        }
+
+
+        .login-card {
+
+            background: white;
+
+            border-radius: 20px;
+
+            padding: 35px;
+
+            box-shadow:
+                0 12px 35px
+                rgba(0, 0, 0, 0.12);
+        }
+
+
+        .logo {
+
+            width: 75px;
+
+            height: 75px;
+
+            margin: 0 auto 15px;
+
+            border-radius: 50%;
+
+            background: #dc3545;
+
+            color: white;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            font-size: 34px;
+        }
+
+
+        h2 {
+
+            font-weight: 700;
+
+            color: #212529;
+        }
+
+
+        .subtitle {
+
+            color: #777;
+
+            font-size: 14px;
+
+            margin-bottom: 30px;
+        }
+
+
+        .form-label {
+
+            font-weight: 600;
+        }
+
+
+        .form-control {
+
+            height: 50px;
+
+            border-radius: 10px;
+        }
+
+
+        .form-control:focus {
+
+            border-color: #dc3545;
+
+            box-shadow:
+                0 0 0 0.2rem
+                rgba(220, 53, 69, 0.15);
+        }
+
+
+        .login-btn {
+
+            width: 100%;
+
+            height: 50px;
+
+            border: none;
+
+            border-radius: 10px;
+
+            background: #dc3545;
+
+            color: white;
+
+            font-size: 16px;
+
+            font-weight: 600;
+
+            margin-top: 10px;
+        }
+
+
+        .login-btn:hover {
+
+            background: #bb2d3b;
+        }
+
+
+        .login-btn:disabled {
+
+            opacity: 0.7;
+        }
+
+
+        .forgot-password {
+
+            color: #dc3545;
+
+            text-decoration: none;
+
+            font-size: 14px;
+
+            font-weight: 600;
+        }
+
+
+        .forgot-password:hover {
+
+            text-decoration: underline;
+        }
+
+
+        .back-link {
+
+            display: block;
+
+            text-align: center;
+
+            margin-top: 20px;
+
+            color: #dc3545;
+
+            text-decoration: none;
+
+            font-size: 14px;
+        }
+
+
+        .back-link:hover {
+
+            text-decoration: underline;
+        }
+
+
+        #message {
+
+            display: none;
+
+            margin-top: 18px;
+
+            border-radius: 10px;
+
+            font-size: 14px;
+        }
+
+
+        .admin-badge {
+
+            display: inline-block;
+
+            background: #f8d7da;
+
+            color: #842029;
+
+            padding: 5px 12px;
+
+            border-radius: 20px;
+
+            font-size: 12px;
+
+            font-weight: 600;
+
+            margin-bottom: 12px;
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<div class="login-wrapper">
+
+
+    <div class="login-card">
+
+
+        <!-- Header -->
+
+        <div class="text-center">
+
+            <div class="logo">
+
+                <i class="bi bi-shield-lock-fill"></i>
+
+            </div>
+
+
+            <div class="admin-badge">
+
+                ADMIN ACCESS
+
+            </div>
+
+
+            <h2>
+
+                Admin Login
+
+            </h2>
+
+
+            <p class="subtitle">
+
+                Sign in to manage BloodLink
+
+            </p>
+
+        </div>
+
+
+        <!-- Login Form -->
+
+        <form id="adminLoginForm">
+
+
+            <!-- Email -->
+
+            <div class="mb-3">
+
+                <label
+                    for="email"
+                    class="form-label"
+                >
+
+                    Admin Email
+
+                </label>
+
+
+                <input
+                    type="email"
+                    id="email"
+                    class="form-control"
+                    placeholder="Enter admin email"
+                    required
+                    autocomplete="email"
+                >
+
+            </div>
+
+
+            <!-- Password -->
+
+            <div class="mb-2">
+
+                <label
+                    for="password"
+                    class="form-label"
+                >
+
+                    Password
+
+                </label>
+
+
+                <input
+                    type="password"
+                    id="password"
+                    class="form-control"
+                    placeholder="Enter password"
+                    required
+                    autocomplete="current-password"
+                >
+
+            </div>
+
+
+            <!-- Forgot Password -->
+
+            <div class="text-end mb-3">
+
+                <a
+                    href="#"
+                    id="forgotPassword"
+                    class="forgot-password"
+                >
+
+                    Forgot Password?
+
+                </a>
+
+            </div>
+
+
+            <!-- Login Button -->
+
+            <button
+                type="submit"
+                id="loginBtn"
+                class="login-btn"
+            >
+
+                <i class="bi bi-box-arrow-in-right"></i>
+
+                Login as Admin
+
+            </button>
+
+
+        </form>
+
+
+        <!-- Message -->
+
+        <div
+            id="message"
+            class="alert"
+        ></div>
+
+
+        <!-- Back -->
+
+        <a
+            href="index.html"
+            class="back-link"
+        >
+
+            <i class="bi bi-arrow-left"></i>
+
+            Back to BloodLink
+
+        </a>
+
+
+    </div>
+
+
+</div>
+
+
+
+<script type="module">
+
+import {
+    auth,
+    db
+} from "./js/firebase-config.js";
+
+import {
+    signInWithEmailAndPassword,
+    signOut,
+    sendPasswordResetEmail
+} from "https://www.gstatic.com/firebasejs/12.0.0/firebase-auth.js";
+
+import {
+    doc,
+    getDoc,
+    collection,
+    query,
+    where,
+    getDocs
+} from "https://www.gstatic.com/firebasejs/12.0.0/firebase-firestore.js";
+
+
+const form = document.getElementById("adminLoginForm");
+const emailInput = document.getElementById("email");
+const passwordInput = document.getElementById("password");
+const loginBtn = document.getElementById("loginBtn");
+const message = document.getElementById("message");
+const forgotPassword = document.getElementById("forgotPassword");
+
+
+function showMessage(text, type = "danger") {
+    message.textContent = text;
+    message.className = `alert alert-${type}`;
+    message.style.display = "block";
+}
+
+
+function hideMessage() {
+    message.style.display = "none";
+}
+
+
+/* =====================================================
+   ADMIN LOGIN
+===================================================== */
+
+form.addEventListener("submit", async (event) => {
+
+    event.preventDefault();
+    hideMessage();
+
+    const email = emailInput.value.trim().toLowerCase();
+    const password = passwordInput.value;
+
+    if (!email || !password) {
+        showMessage("Please enter your admin email and password.");
+        return;
+    }
+
+    loginBtn.disabled = true;
+    loginBtn.innerHTML = `
+        <span class="spinner-border spinner-border-sm me-2"></span>
+        Checking...
+    `;
+
+    try {
+
+        /* STEP 1: FIREBASE AUTHENTICATION */
+        const userCredential =
+            await signInWithEmailAndPassword(auth, email, password);
+
+        const user = userCredential.user;
+
+        console.log("LOGIN SUCCESS");
+        console.log("Email:", user.email);
+        console.log("UID:", user.uid);
+
+
+        /* STEP 2: CHECK admins/{UID} */
+        const adminRef = doc(db, "admins", user.uid);
+        const adminSnapshot = await getDoc(adminRef);
+
+        let adminData = null;
+
+        if (adminSnapshot.exists()) {
+            adminData = adminSnapshot.data();
+
+            console.log(
+                "Admin document found using UID:",
+                adminData
+            );
+        }
+
+
+        /* STEP 3: FALLBACK - SEARCH admins BY EMAIL */
+        if (!adminData) {
+
+            console.log(
+                "UID document not found. Searching by email..."
+            );
+
+            const adminsRef = collection(db, "admins");
+
+            const adminQuery = query(
+                adminsRef,
+                where("email", "==", email)
+            );
+
+            const adminResults = await getDocs(adminQuery);
+
+            if (!adminResults.empty) {
+
+                adminData = adminResults.docs[0].data();
+
+                console.log(
+                    "Admin found using email:",
+                    adminData
+                );
+            }
+        }
+
+
+        /* STEP 4: ADMIN PROFILE NOT FOUND */
+        if (!adminData) {
+
+            await signOut(auth);
+
+            showMessage(
+                "Access denied. No administrator profile was found for this account."
+            );
+
+            return;
+        }
+
+
+        /* STEP 5: CHECK EMAIL */
+        const adminEmail =
+            String(adminData.email || "")
+                .trim()
+                .toLowerCase();
+
+        if (adminEmail !== email) {
+
+            await signOut(auth);
+
+            showMessage(
+                "Access denied. This email is not registered as an administrator."
+            );
+
+            return;
+        }
+
+
+        /* STEP 6: CHECK ROLE */
+        const role =
+            String(adminData.role || "")
+                .trim()
+                .toLowerCase();
+
+        if (role !== "admin") {
+
+            await signOut(auth);
+
+            showMessage(
+                "Access denied. This account does not have admin permission."
+            );
+
+            return;
+        }
+
+
+        /* STEP 7: SUCCESS */
+        showMessage(
+            "Admin login successful. Redirecting...",
+            "success"
+        );
+
+        setTimeout(() => {
+            window.location.href = "admin-dashboard.html";
+        }, 800);
+
+    }
+
+    catch (error) {
+
+        console.error("ADMIN LOGIN ERROR:", error);
+
+        let errorMessage =
+            "Login failed. Please try again.";
+
+        if (error.code === "auth/invalid-credential") {
+            errorMessage = "Invalid email or password.";
+        }
+
+        else if (error.code === "auth/user-not-found") {
+            errorMessage = "No account found with this email.";
+        }
+
+        else if (error.code === "auth/wrong-password") {
+            errorMessage = "Incorrect password.";
+        }
+
+        else if (error.code === "auth/invalid-email") {
+            errorMessage = "Please enter a valid email address.";
+        }
+
+        else if (
+            error.code === "permission-denied" ||
+            (error.message &&
+             error.message.includes("Missing or insufficient permissions"))
+        ) {
+            errorMessage =
+                "Firestore permission denied. Check your Firestore Rules.";
+        }
+
+        showMessage(errorMessage);
+    }
+
+    finally {
+
+        loginBtn.disabled = false;
+
+        loginBtn.innerHTML = `
+            <i class="bi bi-box-arrow-in-right"></i>
+            Login as Admin
+        `;
+    }
+});
+
+
+/* =====================================================
+   FORGOT PASSWORD
+===================================================== */
+
+forgotPassword.addEventListener("click", async (event) => {
+
+    event.preventDefault();
+    hideMessage();
+
+    const email = emailInput.value.trim();
+
+    if (!email) {
+
+        showMessage(
+            "Please enter your admin email first."
+        );
+
+        emailInput.focus();
+        return;
+    }
+
+    try {
+
+        await sendPasswordResetEmail(auth, email);
+
+        showMessage(
+            "Password reset email sent. Please check your email inbox.",
+            "success"
+        );
+
+    }
+
+    catch (error) {
+
+        console.error(
+            "PASSWORD RESET ERROR:",
+            error
+        );
+
+        let errorMessage =
+            "Unable to send password reset email.";
+
+        if (error.code === "auth/invalid-email") {
+            errorMessage = "Please enter a valid email address.";
+        }
+
+        else if (error.code === "auth/user-not-found") {
+            errorMessage = "No account found with this email.";
+        }
+
+        showMessage(errorMessage);
+    }
+});
+
+</script>
+
+
+</body>
+
+</html>

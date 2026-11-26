@@ -1,0 +1,9 @@
+venv/
+BloodLink/.venv/
+__pycache__/
+*.pyc
+.env
+
+# Firebase credentials - never upload
+**/serviceAccountKey.json
+**/serviceAccountKey*.json

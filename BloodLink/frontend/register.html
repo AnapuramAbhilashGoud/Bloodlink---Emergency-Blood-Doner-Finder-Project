@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>BloodLink | Register</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #fff1f2, #ffe4e6);
+            min-height: 100vh;
+        }
+
+        .page {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 30px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1050px;
+            background: white;
+            border-radius: 24px;
+            overflow: hidden;
+            display: grid;
+            grid-template-columns: 40% 60%;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.12);
+        }
+
+        /* LEFT SIDE */
+
+        .left {
+            background: linear-gradient(145deg, #b5121b, #e31b23, #ff5961);
+            color: white;
+            padding: 50px;
+            min-height: 650px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .logo {
+            color: white;
+            text-decoration: none;
+            font-size: 28px;
+            font-weight: 800;
+        }
+
+        .left-content {
+            margin-top: 40px;
+        }
+
+        .heart {
+            font-size: 55px;
+            margin-bottom: 20px;
+        }
+
+        .left h1 {
+            font-size: 40px;
+            line-height: 1.2;
+            margin: 0 0 20px;
+        }
+
+        .left p {
+            font-size: 16px;
+            line-height: 1.8;
+            color: #ffecec;
+        }
+
+        .left-bottom {
+            font-size: 14px;
+            color: #ffecec;
+        }
+
+        /* RIGHT SIDE */
+
+        .right {
+            padding: 45px 60px;
+            display: flex;
+            align-items: center;
+        }
+
+        .form-box {
+            width: 100%;
+            max-width: 480px;
+            margin: auto;
+        }
+
+        .small-title {
+            color: #e31b23;
+            font-size: 13px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+        }
+
+        h2 {
+            font-size: 32px;
+            margin: 0 0 10px;
+            color: #222;
+        }
+
+        .subtitle {
+            color: #777;
+            font-size: 15px;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        /* FORM */
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-size: 14px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 8px;
+        }
+
+        input {
+            width: 100%;
+            height: 50px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            padding: 0 15px;
+            font-size: 14px;
+            outline: none;
+            background: #fafafa;
+        }
+
+        input:focus {
+            border-color: #e31b23;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(227, 27, 35, 0.08);
+        }
+
+        /* PASSWORD */
+
+        .password-box {
+            position: relative;
+        }
+
+        .password-box input {
+            padding-right: 75px;
+        }
+
+        .show-btn {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            border: none;
+            background: transparent;
+            color: #e31b23;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        /* ERROR */
+
+        .message {
+            display: none;
+            padding: 12px 15px;
+            border-radius: 9px;
+            font-size: 14px;
+            margin-bottom: 18px;
+        }
+
+        .error {
+            background: #fff0f1;
+            border: 1px solid #ffc9cd;
+            color: #c51620;
+        }
+
+        .success {
+            background: #eaf9ef;
+            border: 1px solid #bce8ca;
+            color: #168044;
+        }
+
+        /* BUTTON */
+
+        .register-btn,
+        .continue-btn {
+            width: 100%;
+            height: 52px;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(90deg, #d71920, #ef3942);
+            color: white;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .register-btn:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+        }
+
+        /* DIVIDER */
+
+        .divider {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 25px 0 20px;
+            color: #aaa;
+            font-size: 12px;
+        }
+
+        .divider::before,
+        .divider::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: #eee;
+        }
+
+        /* LOGIN */
+
+        .login-text {
+            text-align: center;
+            color: #666;
+            font-size: 14px;
+        }
+
+        .login-text a {
+            color: #d71920;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .back-home {
+            text-align: center;
+            margin-top: 18px;
+        }
+
+        .back-home a {
+            color: #777;
+            font-size: 13px;
+            text-decoration: none;
+        }
+
+        /* SUCCESS */
+
+        #successSection {
+            display: none;
+            text-align: center;
+        }
+
+        .success-icon {
+            width: 85px;
+            height: 85px;
+            margin: 0 auto 22px;
+            border-radius: 50%;
+            background: #e8f8ee;
+            color: #20a05a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 45px;
+            font-weight: bold;
+        }
+
+        .success-title {
+            font-size: 30px;
+            color: #222;
+            margin-bottom: 12px;
+        }
+
+        .success-text {
+            color: #777;
+            line-height: 1.7;
+            margin-bottom: 25px;
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 800px) {
+
+            .page {
+                padding: 15px;
+            }
+
+            .container {
+                grid-template-columns: 1fr;
+            }
+
+            .left {
+                min-height: 300px;
+                padding: 35px;
+            }
+
+            .left h1 {
+                font-size: 32px;
+            }
+
+            .left p,
+            .left-bottom {
+                display: none;
+            }
+
+            .right {
+                padding: 40px 25px;
+            }
+        }
+    </style>
+</head>
+
+
+<body>
+
+<div class="page">
+
+    <div class="container">
+
+        <!-- LEFT SIDE -->
+
+        <div class="left">
+
+            <a href="/" class="logo">
+                🩸 BloodLink
+            </a>
+
+            <div class="left-content">
+
+                <div class="heart">
+                    ❤️
+                </div>
+
+                <h1>
+                    Every Drop<br>
+                    Can Save a Life.
+                </h1>
+
+                <p>
+                    Join BloodLink and help connect blood
+                    donors with people who need blood
+                    during emergencies.
+                </p>
+
+            </div>
+
+            <div class="left-bottom">
+                Together, we can make a difference.
+            </div>
+
+        </div>
+
+
+        <!-- RIGHT SIDE -->
+
+        <div class="right">
+
+            <div class="form-box">
+
+                <!-- REGISTER -->
+
+                <div id="registerSection">
+
+                    <div class="small-title">
+                        JOIN BLOODLINK
+                    </div>
+
+                    <h2>
+                        Create an Account
+                    </h2>
+
+                    <p class="subtitle">
+                        Enter your details to create your BloodLink account.
+                    </p>
+
+
+                    <form id="registerForm">
+
+                        <!-- NAME -->
+
+                        <div class="form-group">
+
+                            <label>
+                                Full Name
+                            </label>
+
+                            <input
+                                type="text"
+                                id="name"
+                                placeholder="Enter your full name"
+                                required
+                            >
+
+                        </div>
+
+
+                        <!-- EMAIL -->
+
+                        <div class="form-group">
+
+                            <label>
+                                Email Address
+                            </label>
+
+                            <input
+                                type="email"
+                                id="email"
+                                placeholder="Enter your email address"
+                                required
+                            >
+
+                        </div>
+
+
+                        <!-- PHONE -->
+
+                        <div class="form-group">
+
+                            <label>
+                                Phone Number
+                            </label>
+
+                            <input
+                                type="text"
+                                id="phone"
+                                placeholder="Enter 10 digit phone number"
+                                inputmode="numeric"
+                                maxlength="10"
+                                required
+                            >
+
+                        </div>
+
+
+                        <!-- PASSWORD -->
+
+                        <div class="form-group">
+
+                            <label>
+                                Password
+                            </label>
+
+                            <div class="password-box">
+
+                                <input
+                                    type="password"
+                                    id="password"
+                                    placeholder="Create a password"
+                                    required
+                                >
+
+                                <button
+                                    type="button"
+                                    class="show-btn"
+                                    id="showPassword"
+                                >
+                                    Show
+                                </button>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- CONFIRM PASSWORD -->
+
+                        <div class="form-group">
+
+                            <label>
+                                Confirm Password
+                            </label>
+
+                            <div class="password-box">
+
+                                <input
+                                    type="password"
+                                    id="confirmPassword"
+                                    placeholder="Confirm your password"
+                                    required
+                                >
+
+                                <button
+                                    type="button"
+                                    class="show-btn"
+                                    id="showConfirmPassword"
+                                >
+                                    Show
+                                </button>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- MESSAGE -->
+
+                        <div
+                            id="message"
+                            class="message"
+                        ></div>
+
+
+                        <!-- BUTTON -->
+
+                        <button
+                            type="submit"
+                            id="registerButton"
+                            class="register-btn"
+                        >
+                            Create Account
+                        </button>
+
+                    </form>
+
+
+                    <div class="divider">
+                        OR
+                    </div>
+
+
+                    <p class="login-text">
+
+                        Already have an account?
+
+                        <a href="/login.html">
+                            Login
+                        </a>
+
+                    </p>
+
+
+                    <div class="back-home">
+
+                        <a href="/">
+                            ← Back to Home
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+                <!-- SUCCESS -->
+
+                <div id="successSection">
+
+                    <div class="success-icon">
+                        ✓
+                    </div>
+
+                    <div class="success-title">
+                        Registration Successful!
+                    </div>
+
+                    <p class="success-text">
+                        Your BloodLink account has been created successfully.
+                    </p>
+
+                    <button
+                        type="button"
+                        class="continue-btn"
+                        id="continueButton"
+                    >
+                        Continue
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- FIREBASE -->
+
+<script type="module">
+
+    import { auth, db } from "./js/firebase-config.js";
+
+    import {
+    createUserWithEmailAndPassword,
+    updateProfile
+} from "https://www.gstatic.com/firebasejs/12.0.0/firebase-auth.js";
+
+import {
+    doc,
+    setDoc
+} from "https://www.gstatic.com/firebasejs/12.0.0/firebase-firestore.js";
+
+
+    const form =
+        document.getElementById("registerForm");
+
+    const button =
+        document.getElementById("registerButton");
+
+    const message =
+        document.getElementById("message");
+
+
+    /* =========================
+       PHONE NUMBER
+    ========================= */
+
+    const phone =
+        document.getElementById("phone");
+
+    phone.addEventListener("input", function() {
+
+        this.value = this.value
+            .replace(/[^0-9]/g, "")
+            .slice(0, 10);
+
+    });
+
+
+    /* =========================
+       SHOW PASSWORD
+    ========================= */
+
+    document
+        .getElementById("showPassword")
+        .addEventListener("click", function() {
+
+            const password =
+                document.getElementById("password");
+
+            if (password.type === "password") {
+
+                password.type = "text";
+                this.textContent = "Hide";
+
+            } else {
+
+                password.type = "password";
+                this.textContent = "Show";
+
+            }
+
+        });
+
+
+    /* =========================
+       SHOW CONFIRM PASSWORD
+    ========================= */
+
+    document
+        .getElementById("showConfirmPassword")
+        .addEventListener("click", function() {
+
+            const password =
+                document.getElementById("confirmPassword");
+
+            if (password.type === "password") {
+
+                password.type = "text";
+                this.textContent = "Hide";
+
+            } else {
+
+                password.type = "password";
+                this.textContent = "Show";
+
+            }
+
+        });
+
+
+    /* =========================
+       REGISTER
+    ========================= */
+
+    form.addEventListener("submit", async function(event) {
+
+        event.preventDefault();
+
+        console.log("Register button clicked");
+
+
+        const name =
+            document.getElementById("name").value.trim();
+
+        const email =
+            document.getElementById("email").value.trim();
+
+        const phoneNumber =
+            document.getElementById("phone").value.trim();
+
+        const password =
+            document.getElementById("password").value;
+
+        const confirmPassword =
+            document.getElementById("confirmPassword").value;
+
+
+        /* CLEAR MESSAGE */
+
+        message.style.display = "none";
+        message.textContent = "";
+
+
+        /* PHONE CHECK */
+
+        if (phoneNumber.length !== 10) {
+
+            message.textContent =
+                "Please enter a valid 10 digit phone number.";
+
+            message.className =
+                "message error";
+
+            message.style.display =
+                "block";
+
+            return;
+        }
+
+
+        /* PASSWORD CHECK */
+
+        if (password.length < 6) {
+
+            message.textContent =
+                "Password must contain at least 6 characters.";
+
+            message.className =
+                "message error";
+
+            message.style.display =
+                "block";
+
+            return;
+        }
+
+
+        /* CONFIRM PASSWORD */
+
+        if (password !== confirmPassword) {
+
+            message.textContent =
+                "Passwords do not match.";
+
+            message.className =
+                "message error";
+
+            message.style.display =
+                "block";
+
+            return;
+        }
+
+
+        /* BUTTON */
+
+        button.disabled = true;
+
+        button.textContent =
+            "Creating Account...";
+
+
+        try {
+
+            console.log("Creating Firebase account...");
+
+
+            /*
+               CREATE FIREBASE ACCOUNT
+            */
+
+
+            const result =
+    await createUserWithEmailAndPassword(
+        auth,
+        email,
+        password
+    );
+    const user = result.user;
+    await updateProfile(user, {
+    displayName: name
+});
+await setDoc(doc(db, "users", user.uid), {
+    name: name,
+    email: email,
+    phone: phoneNumber
+});
+
+console.log(
+    "Account created:",
+    result.user.email
+);
+
+
+            console.log(
+                "Account created:",
+                result.user.email
+            );
+
+
+            /*
+               SHOW SUCCESS
+            */
+
+            document.getElementById(
+                "registerSection"
+            ).style.display = "none";
+
+
+            document.getElementById(
+                "successSection"
+            ).style.display = "block";
+
+
+        }
+
+        catch (error) {
+
+            console.error(
+                "Registration error:",
+                error
+            );
+
+
+            /*
+               EMAIL ALREADY EXISTS
+            */
+
+            if (
+                error.code ===
+                "auth/email-already-in-use"
+            ) {
+
+                message.textContent =
+                    "This email is already registered. Please login.";
+
+            }
+
+
+            /*
+               INVALID EMAIL
+            */
+
+            else if (
+                error.code ===
+                "auth/invalid-email"
+            ) {
+
+                message.textContent =
+                    "Please enter a valid email address.";
+
+            }
+
+
+            /*
+               WEAK PASSWORD
+            */
+
+            else if (
+                error.code ===
+                "auth/weak-password"
+            ) {
+
+                message.textContent =
+                    "Password must contain at least 6 characters.";
+
+            }
+
+
+            /*
+               OTHER ERROR
+            */
+
+            else {
+
+                message.textContent =
+                    "Registration failed: " +
+                    error.message;
+
+            }
+
+
+            message.className =
+                "message error";
+
+            message.style.display =
+                "block";
+
+
+            button.disabled = false;
+
+            button.textContent =
+                "Create Account";
+
+        }
+
+    });
+
+
+    /* =========================
+       CONTINUE
+    ========================= */
+
+    document
+        .getElementById("continueButton")
+        .addEventListener("click", function() {
+            window.location.href = "/login.html";
+
+        });
+
+</script>
+
+</body>
+</html>
